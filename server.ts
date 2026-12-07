@@ -6,6 +6,20 @@ import { fleetEngine } from './server/fleetStore.ts';
 import { familyEngine } from './server/familyStore.ts';
 import { validatePolicy, transitionPolicy } from './server/policyEngine.ts';
 import { agentAdapter } from './server/agentAdapter.ts';
+import {
+  advanceRepairOrder,
+  createRepairOrder,
+  getEnterpriseFleet,
+  getMaintenanceData,
+  listRepairOrders,
+  runGuidedTest,
+} from './server/enterpriseStore.ts';
+import {
+  diagnoseSymptoms,
+  generateFleetSummary,
+  generateParentalControlSummary,
+  generateRepairBrief,
+} from './server/aiAgent.ts';
 
 dotenv.config();
 
@@ -278,6 +292,85 @@ async function bootstrap() {
   // -------------------------------------------------------------------------
   // End Family API
   // -------------------------------------------------------------------------
+
+  // -------------------------------------------------------------------------
+  // Enterprise Fleet, AMC & Maintenance API
+  // -------------------------------------------------------------------------
+  app.get('/api/enterprise/fleet', (_req, res) => {
+    res.json(getEnterpriseFleet());
+  });
+
+  app.get('/api/enterprise/repairs', (_req, res) => {
+    res.json({ orders: listRepairOrders() });
+  });
+
+  app.post('/api/enterprise/repairs', (req, res) => {
+    const { deviceId, deviceName, faultSummary, amcCovered } = req.body ?? {};
+    if (!deviceId || !deviceName || !faultSummary) {
+      res.status(400).json({ error: 'deviceId, deviceName, and faultSummary are required.' });
+      return;
+    }
+    const order = createRepairOrder({ deviceId, deviceName, faultSummary, amcCovered });
+    res.status(201).json({ order });
+  });
+
+  app.patch('/api/enterprise/repairs/:id', (req, res) => {
+    const { action, technicianName, partsReplaced, afterTempC } = req.body ?? {};
+    if (!['approve', 'dispatch', 'retest', 'complete'].includes(action)) {
+      res.status(400).json({ error: 'Invalid repair workflow action.' });
+      return;
+    }
+    const order = advanceRepairOrder(req.params.id, action, {
+      technicianName,
+      partsReplaced,
+      afterTempC,
+    });
+    if (!order) {
+      res.status(404).json({ error: 'Repair order not found.' });
+      return;
+    }
+    res.json({ order });
+  });
+
+  app.get('/api/enterprise/maintenance', (_req, res) => {
+    res.json(getMaintenanceData());
+  });
+
+  app.post('/api/enterprise/guided-test', (req, res) => {
+    const testName = req.body?.testName || 'Full System Baseline';
+    res.json({ result: runGuidedTest(testName) });
+  });
+
+  app.post('/api/enterprise/ai/summary', async (req, res) => {
+    const role = req.body?.role || 'central_it_director';
+    const summary = await generateFleetSummary(role);
+    res.json({ summary });
+  });
+
+  app.post('/api/enterprise/ai/repair-brief', async (req, res) => {
+    const deviceId = req.body?.deviceId;
+    if (!deviceId) {
+      res.status(400).json({ error: 'deviceId is required.' });
+      return;
+    }
+    const brief = await generateRepairBrief(deviceId);
+    res.json({ brief });
+  });
+
+  app.post('/api/enterprise/ai/diagnose', (req, res) => {
+    const query = req.body?.query;
+    if (!query || typeof query !== 'string') {
+      res.status(400).json({ error: 'query string is required.' });
+      return;
+    }
+    const topK = typeof req.body?.topK === 'number' ? req.body.topK : 3;
+    res.json({ diagnosis: diagnoseSymptoms(query, topK) });
+  });
+
+  app.post('/api/family/ai/parental-summary', (req, res) => {
+    const deviceId = typeof req.body?.deviceId === 'string' ? req.body.deviceId : undefined;
+    res.json({ summary: generateParentalControlSummary(deviceId) });
+  });
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');

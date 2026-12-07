@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "description": "Lightweight JSON knowledge base mapping laptop and system symptoms to probable causes, repair guides, and sparse vector weights.",
+  "entries": [
+    {
+      "id": "sym-thermal-throttling",
+      "category": "thermal",
+      "symptom": "High CPU temperature above 80C, loud fan noise, sudden thermal throttling or shutdown under load",
+      "keywords": ["thermal", "temperature", "overheating", "hot", "80c", "90c", "fan", "throttling", "shutdown", "cpu", "heatsink", "paste"],
+      "probableCauses": [
+        "Dried or degraded thermal paste between CPU/GPU die and heatsink",
+        "Dust-clogged heatsink fins or intake/exhaust vents",
+        "Failing or seized cooling fan bearing"
+      ],
+      "repairGuide": [
+        "Power off laptop, disconnect AC adapter, and ground with ESD strap.",
+        "Open bottom chassis cover and inspect cooling fan and heatsink fins.",
+        "Blow out dust using compressed air while holding fan blades stationary.",
+        "Remove heatsink, clean old thermal paste with 90%+ isopropyl alcohol, and apply fresh thermal compound.",
+        "Reassemble and run a 10-minute Thermal Stress Retest to confirm peak temp < 78°C."
+      ],
+      "estimatedParts": ["Thermal Paste (1g)", "Cooling Fan Assembly (if bearing noisy)"],
+      "severity": "critical"
+    },
+    {
+      "id": "sym-ram-pressure",
+      "category": "memory",
+      "symptom": "Sustained high RAM pressure above 80%, system sluggishness, frequent app freezes or out-of-memory errors",
+      "keywords": ["ram", "memory", "pressure", "80%", "90%", "freeze", "sluggish", "swap", "oom", "sodimm", "leak"],
+      "probableCauses": [
+        "Runaway background process or browser memory leak",
+        "Insufficient physical RAM for current workload",
+        "Unseated or failing SODIMM memory module"
+      ],
+      "repairGuide": [
+        "Inspect top memory-consuming processes in Task Manager / telemetry.",
+        "Terminate or update leaking background services and disable unnecessary startup apps.",
+        "Power down, reseat SODIMM modules, and run Windows Memory Diagnostic.",
+        "Upgrade RAM capacity if sustained workload exceeds 80% with nominal processes."
+      ],
+      "estimatedParts": ["8GB/16GB DDR4/DDR5 SODIMM (if faulty or upgrade needed)"],
+      "severity": "warning"
+    },
+    {
+      "id": "sym-offline-no-power",
+      "category": "power",
+      "symptom": "Device offline, no check-in for over 24 hours, fails to power on or no charging LED",
+      "keywords": ["offline", "power", "dead", "no boot", "ac", "adapter", "dc jack", "charger", "battery", "network", "nic", "wifi"],
+      "probableCauses": [
+        "Faulty AC power adapter or loose DC-in jack",
+        "Deeply discharged or failed internal battery",
+        "Network interface (Wi-Fi/Ethernet) disconnected or driver crash"
+      ],
+      "repairGuide": [
+        "Verify AC outlet and test with a known-good compatible AC adapter.",
+        "Perform a 30-second EC/power reset (disconnect AC, hold power button 30s).",
+        "Inspect DC-in jack for physical damage or loose solder joints.",
+        "If powered on but offline, check Ethernet cable, Wi-Fi adapter state, and DNS/gateway."
+      ],
+      "estimatedParts": ["Compatible AC Power Adapter", "DC-In Jack Harness (if damaged)"],
+      "severity": "critical"
+    },
+    {
+      "id": "sym-battery-degradation",
+      "category": "battery",
+      "symptom": "Rapid battery drain, battery below 15% not charging, swollen battery or unexpected power loss",
+      "keywords": ["battery", "drain", "charging", "15%", "5%", "swollen", "cell", "wear", "power loss", "ac"],
+      "probableCauses": [
+        "Degraded lithium-ion battery cells (high cycle count)",
+        "Faulty charging IC or loose internal battery connector",
+        "High background CPU/GPU wakeups preventing sleep states"
+      ],
+      "repairGuide": [
+        "Check battery health report (powercfg /batteryreport) for full-charge vs design capacity.",
+        "Inspect chassis for any swelling around trackpad/palmrest (replace immediately if swollen).",
+        "Reseat internal battery connector and verify AC adapter wattage.",
+        "Replace battery pack if full-charge capacity is below 60% of design capacity."
+      ],
+      "estimatedParts": ["OEM Replacement Battery Pack"],
+      "severity": "warning"
+    },
+    {
+      "id": "sym-storage-full-slow",
+      "category": "storage",
+      "symptom": "Low disk space under 10GB, slow file access, SMART warnings or boot drive errors",
+      "keywords": ["disk", "storage", "space", "10gb", "full", "ssd", "nvme", "hdd", "smart", "slow", "boot"],
+      "probableCauses": [
+        "Accumulated Windows Update cache, temp files, or large user media",
+        "Failing SSD/NVMe controller or bad sectors",
+        "SSD operating near 100% capacity causing severe write amplification"
+      ],
+      "repairGuide": [
+        "Run Disk Cleanup / Storage Sense to clear Windows.old and temp caches.",
+        "Check SMART health status via WMIC or CrystalDiskInfo.",
+        "Verify NVMe/SATA SSD seating and firmware version.",
+        "Clone and replace drive if SMART reports reallocated sectors or media errors."
+      ],
+      "estimatedParts": ["512GB/1TB NVMe M.2 SSD (if SMART failing or capacity upgrade)"],
+      "severity": "warning"
+    },
+    {
+      "id": "sym-security-defender-update",
+      "category": "security",
+      "symptom": "Windows Defender disabled, firewall off, pending reboot or failed Windows security updates",
+      "keywords": ["defender", "antivirus", "firewall", "security", "update", "pending", "reboot", "patch", "malware"],
+      "probableCauses": [
+        "Tamper protection or group policy disabled Defender",
+        "Corrupted Windows Update component cache",
+        "Pending system reboot blocking security patch completion"
+      ],
+      "repairGuide": [
+        "Schedule and complete pending Windows reboot.",
+        "Re-enable Microsoft Defender Antivirus and Windows Firewall.",
+        "Run 'sfc /scannow' and 'DISM /Online /Cleanup-Image /RestoreHealth' if updates fail.",
+        "Verify latest security definitions are applied."
+      ],
+      "estimatedParts": ["No replacement parts anticipated"],
+      "severity": "critical"
+    },
+    {
+      "id": "sym-app-crash-bsod",
+      "category": "stability",
+      "symptom": "Frequent application crashes, BSOD blue screen, driver timeout or system instability",
+      "keywords": ["crash", "bsod", "blue screen", "driver", "timeout", "whea", "instability", "app", "hang"],
+      "probableCauses": [
+        "Corrupted GPU or chipset driver",
+        "Thermal or memory instability under load",
+        "Corrupted OS system files"
+      ],
+      "repairGuide": [
+        "Inspect Event Viewer / minidump logs for faulting driver or module.",
+        "Update or clean-reinstall GPU and chipset drivers.",
+        "Run memory diagnostic and thermal stress test to rule out hardware faults.",
+        "Run 'sfc /scannow' to repair corrupted system binaries."
+      ],
+      "estimatedParts": ["No replacement parts anticipated"],
+      "severity": "warning"
+    }
+  ]
+}

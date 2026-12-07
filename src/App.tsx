@@ -12,6 +12,9 @@ import {
   EyeOff,
   UserCheck,
   CheckCircle,
+  Building2,
+  Wrench,
+  Activity,
 } from 'lucide-react';
 import './index.css';
 import { supabase } from './lib/supabase.ts';
@@ -22,12 +25,24 @@ import type {
   FamilyDevice,
   ParentalPolicy,
 } from './types/family.ts';
+import type { LabWorkstation } from './types/enterprise.ts';
 import Dashboard from './components/Dashboard.tsx';
 import DeviceDetail from './components/DeviceDetail.tsx';
 import AlertFeed from './components/AlertFeed.tsx';
 import EnrollModal from './components/EnrollModal.tsx';
+import EnterpriseFleetView from './components/EnterpriseFleetView.tsx';
+import AmcRepairView from './components/AmcRepairView.tsx';
+import MaintenanceView from './components/MaintenanceView.tsx';
 
-type NavPage = 'dashboard' | 'device' | 'alerts' | 'enrollment' | 'privacy';
+type NavPage =
+  | 'dashboard'
+  | 'device'
+  | 'alerts'
+  | 'enrollment'
+  | 'privacy'
+  | 'fleet'
+  | 'repairs'
+  | 'maintenance';
 
 export default function App() {
   const [page, setPage] = useState<NavPage>('dashboard');
@@ -444,6 +459,30 @@ export default function App() {
             <ShieldCheck size={17} />
             Privacy & Trust
           </button>
+
+          <button
+            className={page === 'fleet' ? 'active' : ''}
+            onClick={() => setPage('fleet')}
+          >
+            <Building2 size={17} />
+            Enterprise Fleet
+          </button>
+
+          <button
+            className={page === 'repairs' ? 'active' : ''}
+            onClick={() => setPage('repairs')}
+          >
+            <Wrench size={17} />
+            AMC & Repairs
+          </button>
+
+          <button
+            className={page === 'maintenance' ? 'active' : ''}
+            onClick={() => setPage('maintenance')}
+          >
+            <Activity size={17} />
+            Maintenance & Tests
+          </button>
         </nav>
 
         <div className="side">
@@ -465,6 +504,9 @@ export default function App() {
               {page === 'alerts' && 'Actionable Health & Policy Alerts'}
               {page === 'enrollment' && 'Device Registration & Enrollment'}
               {page === 'privacy' && 'Consent & Privacy Architecture'}
+              {page === 'fleet' && 'Enterprise & University Fleet'}
+              {page === 'repairs' && 'AMC Quotation & Repair Dispatch'}
+              {page === 'maintenance' && 'Maintenance & Guided Diagnostics'}
             </h1>
           </div>
 
@@ -686,6 +728,31 @@ export default function App() {
         )}
 
         {/* Privacy & Trust page */}
+        {page === 'fleet' && (
+          <EnterpriseFleetView
+            onBookRepair={async (ws: LabWorkstation) => {
+              const res = await fetch('/api/enterprise/repairs', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  deviceId: ws.id,
+                  deviceName: `${ws.seatCode} (${ws.hostname})`,
+                  faultSummary: `Thermal ${ws.thermalC}°C / CPU ${ws.cpuLoadPct}%`,
+                  amcCovered: ws.amcActive,
+                }),
+              });
+              if (res.ok) {
+                showToast(`AMC repair order created for ${ws.seatCode}.`);
+                setPage('repairs');
+              }
+            }}
+          />
+        )}
+
+        {page === 'repairs' && <AmcRepairView onToast={showToast} />}
+
+        {page === 'maintenance' && <MaintenanceView onToast={showToast} />}
+
         {page === 'privacy' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div className="panel">
