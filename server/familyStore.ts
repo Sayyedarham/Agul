@@ -1,5 +1,5 @@
 // ============================================================
-// FamilyGuard – Server-side mock data store
+// HexaCore – Server-side mock data store
 // ============================================================
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';

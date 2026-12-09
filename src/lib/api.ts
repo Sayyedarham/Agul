@@ -1,4 +1,4 @@
-// Supabase data layer for the FamilyGuard admin UI. Every function returns
+// Supabase data layer for the HexaCore admin UI. Every function returns
 // the canonical TS shapes from src/types/family.ts and degrades to empty
 // results when Supabase is not configured (demo mode).
 

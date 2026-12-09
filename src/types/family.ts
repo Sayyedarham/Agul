@@ -1,5 +1,5 @@
 // ============================================================
-// FamilyGuard – shared TypeScript types
+// HexaCore – shared TypeScript types
 // ============================================================
 
 // Health classification

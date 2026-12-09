@@ -1,196 +1,6 @@
 {
   "devices": [
     {
-      "id": "dev-a89cac4a",
-      "nickname": "Lily's Surface",
-      "deviceName": "CHILD-SURFACE-PRO",
-      "childProfile": {
-        "id": "child-dev-a89cac4a",
-        "name": "Lily's Surface",
-        "avatarColor": "#607D8B"
-      },
-      "windowsVersion": "Windows 11 Home",
-      "windowsBuild": "26100.3775",
-      "deviceModel": "Unknown",
-      "serialNumber": null,
-      "agentVersion": "1.4.2",
-      "enrolledAt": 1795163961393,
-      "lastSyncAt": 1795535634492,
-      "online": true,
-      "healthClass": "healthy",
-      "latestSnapshot": {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535634492,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "dev-4f1ee835",
-      "nickname": "Jane's Study Laptop",
-      "deviceName": "DESKTOP-JANE",
-      "childProfile": {
-        "id": "child-dev-4f1ee835",
-        "name": "Jane's Study Laptop",
-        "avatarColor": "#607D8B"
-      },
-      "windowsVersion": "Windows 11 Home",
-      "windowsBuild": "26100.3775",
-      "deviceModel": "Unknown",
-      "serialNumber": null,
-      "agentVersion": "1.4.2",
-      "enrolledAt": 1795164026765,
-      "lastSyncAt": 1795535634492,
-      "online": true,
-      "healthClass": "healthy",
-      "latestSnapshot": {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535634492,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "dev-e50a549b",
       "nickname": "Laptop 1",
       "deviceName": "DEV-1",
@@ -2089,31 +1899,579 @@
           ]
         }
       }
+    },
+    {
+      "id": "dev-78c7c216",
+      "nickname": "Jane's Study Laptop",
+      "deviceName": "DESKTOP-JANE",
+      "childProfile": {
+        "id": "child-dev-78c7c216",
+        "name": "Jane's Study Laptop",
+        "avatarColor": "#607D8B"
+      },
+      "windowsVersion": "Windows 11 Home",
+      "windowsBuild": "26100.3775",
+      "deviceModel": "Unknown",
+      "serialNumber": null,
+      "agentVersion": "1.4.2",
+      "enrolledAt": 1796833669935,
+      "lastSyncAt": 1796833669935,
+      "online": true,
+      "healthClass": "healthy",
+      "latestSnapshot": {
+        "deviceId": "dev-78c7c216",
+        "collectedAt": 1796833669935,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822869935
+        },
+        "boot": {
+          "lastBootAt": 1796768869935,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574469935,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747269935,
+          "lastScanAt": 1796812069935,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826469935,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-2e7308e0",
+      "nickname": "Laptop 1",
+      "deviceName": "DEV-1",
+      "childProfile": {
+        "id": "child-dev-2e7308e0",
+        "name": "Laptop 1",
+        "avatarColor": "#607D8B"
+      },
+      "windowsVersion": "Windows 11 Home",
+      "windowsBuild": "26100.3775",
+      "deviceModel": "Unknown",
+      "serialNumber": null,
+      "agentVersion": "1.4.2",
+      "enrolledAt": 1796833669959,
+      "lastSyncAt": 1796833669959,
+      "online": true,
+      "healthClass": "healthy",
+      "latestSnapshot": {
+        "deviceId": "dev-2e7308e0",
+        "collectedAt": 1796833669959,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822869959
+        },
+        "boot": {
+          "lastBootAt": 1796768869959,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574469959,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747269959,
+          "lastScanAt": 1796812069959,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826469959,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-971e4ac4",
+      "nickname": "Lily's Surface",
+      "deviceName": "CHILD-SURFACE-PRO",
+      "childProfile": {
+        "id": "child-dev-971e4ac4",
+        "name": "Lily's Surface",
+        "avatarColor": "#607D8B"
+      },
+      "windowsVersion": "Windows 11 Home",
+      "windowsBuild": "26100.3775",
+      "deviceModel": "Unknown",
+      "serialNumber": null,
+      "agentVersion": "1.4.2",
+      "enrolledAt": 1796833673093,
+      "lastSyncAt": 1796833673093,
+      "online": true,
+      "healthClass": "healthy",
+      "latestSnapshot": {
+        "deviceId": "dev-971e4ac4",
+        "collectedAt": 1796833673093,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822873093
+        },
+        "boot": {
+          "lastBootAt": 1796768873093,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574473093,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747273093,
+          "lastScanAt": 1796812073093,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826473093,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-b00f5d22",
+      "nickname": "Jane's Study Laptop",
+      "deviceName": "DESKTOP-JANE",
+      "childProfile": {
+        "id": "child-dev-b00f5d22",
+        "name": "Jane's Study Laptop",
+        "avatarColor": "#607D8B"
+      },
+      "windowsVersion": "Windows 11 Home",
+      "windowsBuild": "26100.3775",
+      "deviceModel": "Unknown",
+      "serialNumber": null,
+      "agentVersion": "1.4.2",
+      "enrolledAt": 1796833703755,
+      "lastSyncAt": 1796833703755,
+      "online": true,
+      "healthClass": "healthy",
+      "latestSnapshot": {
+        "deviceId": "dev-b00f5d22",
+        "collectedAt": 1796833703755,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822903755
+        },
+        "boot": {
+          "lastBootAt": 1796768903755,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574503755,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747303755,
+          "lastScanAt": 1796812103755,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826503755,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-bc3166ac",
+      "nickname": "Laptop 1",
+      "deviceName": "DEV-1",
+      "childProfile": {
+        "id": "child-dev-bc3166ac",
+        "name": "Laptop 1",
+        "avatarColor": "#607D8B"
+      },
+      "windowsVersion": "Windows 11 Home",
+      "windowsBuild": "26100.3775",
+      "deviceModel": "Unknown",
+      "serialNumber": null,
+      "agentVersion": "1.4.2",
+      "enrolledAt": 1796833703779,
+      "lastSyncAt": 1796833703779,
+      "online": true,
+      "healthClass": "healthy",
+      "latestSnapshot": {
+        "deviceId": "dev-bc3166ac",
+        "collectedAt": 1796833703779,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822903779
+        },
+        "boot": {
+          "lastBootAt": 1796768903779,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574503779,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747303779,
+          "lastScanAt": 1796812103779,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826503779,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-c54a2179",
+      "nickname": "Lily's Surface",
+      "deviceName": "CHILD-SURFACE-PRO",
+      "childProfile": {
+        "id": "child-dev-c54a2179",
+        "name": "Lily's Surface",
+        "avatarColor": "#607D8B"
+      },
+      "windowsVersion": "Windows 11 Home",
+      "windowsBuild": "26100.3775",
+      "deviceModel": "Unknown",
+      "serialNumber": null,
+      "agentVersion": "1.4.2",
+      "enrolledAt": 1796833704511,
+      "lastSyncAt": 1796833704511,
+      "online": true,
+      "healthClass": "healthy",
+      "latestSnapshot": {
+        "deviceId": "dev-c54a2179",
+        "collectedAt": 1796833704511,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822904511
+        },
+        "boot": {
+          "lastBootAt": 1796768904511,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574504511,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747304511,
+          "lastScanAt": 1796812104511,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826504511,
+              "trusted": true
+            }
+          ]
+        }
+      }
     }
   ],
   "alerts": [
-    {
-      "id": "alert-e09e94ef-40ee-4ff5-9258-4271bfc08a7c",
-      "deviceId": "dev-a89cac4a",
-      "ruleId": "OFFLINE",
-      "severity": "warning",
-      "message": "Device has not synced in over 24 hours.",
-      "createdAt": 1795358939432,
-      "resolvedAt": null,
-      "dedupKey": "dev-a89cac4a:OFFLINE",
-      "acknowledged": false
-    },
-    {
-      "id": "alert-68c9153d-0a0e-4b65-8a74-c1fdcde8c0d4",
-      "deviceId": "dev-4f1ee835",
-      "ruleId": "OFFLINE",
-      "severity": "warning",
-      "message": "Device has not synced in over 24 hours.",
-      "createdAt": 1795358939432,
-      "resolvedAt": null,
-      "dedupKey": "dev-4f1ee835:OFFLINE",
-      "acknowledged": false
-    },
     {
       "id": "alert-12738739-7276-4125-9b8f-5d7fd652b06f",
       "deviceId": "dev-e50a549b",
@@ -2139,7 +2497,7 @@
   ],
   "policies": [
     {
-      "deviceId": "dev-a89cac4a",
+      "deviceId": "dev-e50a549b",
       "bedtime": {
         "enabled": true,
         "startTime": "21:00",
@@ -2156,54 +2514,6 @@
       "allowedApps": null,
       "usbPolicy": "report",
       "state": "pending",
-      "lastAppliedAt": null,
-      "lastFailureReason": null
-    },
-    {
-      "deviceId": "dev-4f1ee835",
-      "bedtime": {
-        "enabled": false,
-        "startTime": "22:00",
-        "endTime": "07:00",
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ]
-      },
-      "screenTimeLimitMinutes": null,
-      "blockedApps": [],
-      "allowedApps": null,
-      "usbPolicy": "report",
-      "state": "not_applied",
-      "lastAppliedAt": null,
-      "lastFailureReason": null
-    },
-    {
-      "deviceId": "dev-e50a549b",
-      "bedtime": {
-        "enabled": false,
-        "startTime": "22:00",
-        "endTime": "07:00",
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ]
-      },
-      "screenTimeLimitMinutes": null,
-      "blockedApps": [],
-      "allowedApps": null,
-      "usbPolicy": "report",
-      "state": "not_applied",
       "lastAppliedAt": null,
       "lastFailureReason": null
     },
@@ -2662,6 +2972,150 @@
       "state": "not_applied",
       "lastAppliedAt": null,
       "lastFailureReason": null
+    },
+    {
+      "deviceId": "dev-78c7c216",
+      "bedtime": {
+        "enabled": false,
+        "startTime": "22:00",
+        "endTime": "07:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "screenTimeLimitMinutes": null,
+      "blockedApps": [],
+      "allowedApps": null,
+      "usbPolicy": "report",
+      "state": "not_applied",
+      "lastAppliedAt": null,
+      "lastFailureReason": null
+    },
+    {
+      "deviceId": "dev-2e7308e0",
+      "bedtime": {
+        "enabled": false,
+        "startTime": "22:00",
+        "endTime": "07:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "screenTimeLimitMinutes": null,
+      "blockedApps": [],
+      "allowedApps": null,
+      "usbPolicy": "report",
+      "state": "not_applied",
+      "lastAppliedAt": null,
+      "lastFailureReason": null
+    },
+    {
+      "deviceId": "dev-971e4ac4",
+      "bedtime": {
+        "enabled": false,
+        "startTime": "22:00",
+        "endTime": "07:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "screenTimeLimitMinutes": null,
+      "blockedApps": [],
+      "allowedApps": null,
+      "usbPolicy": "report",
+      "state": "not_applied",
+      "lastAppliedAt": null,
+      "lastFailureReason": null
+    },
+    {
+      "deviceId": "dev-b00f5d22",
+      "bedtime": {
+        "enabled": false,
+        "startTime": "22:00",
+        "endTime": "07:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "screenTimeLimitMinutes": null,
+      "blockedApps": [],
+      "allowedApps": null,
+      "usbPolicy": "report",
+      "state": "not_applied",
+      "lastAppliedAt": null,
+      "lastFailureReason": null
+    },
+    {
+      "deviceId": "dev-bc3166ac",
+      "bedtime": {
+        "enabled": false,
+        "startTime": "22:00",
+        "endTime": "07:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "screenTimeLimitMinutes": null,
+      "blockedApps": [],
+      "allowedApps": null,
+      "usbPolicy": "report",
+      "state": "not_applied",
+      "lastAppliedAt": null,
+      "lastFailureReason": null
+    },
+    {
+      "deviceId": "dev-c54a2179",
+      "bedtime": {
+        "enabled": false,
+        "startTime": "22:00",
+        "endTime": "07:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "screenTimeLimitMinutes": null,
+      "blockedApps": [],
+      "allowedApps": null,
+      "usbPolicy": "report",
+      "state": "not_applied",
+      "lastAppliedAt": null,
+      "lastFailureReason": null
     }
   ],
   "enrollmentCodes": [
@@ -3069,3661 +3523,99 @@
       "usedAt": 1795574327826,
       "usedByDeviceId": "dev-23d63ce3",
       "createdByParentId": "parent-test"
+    },
+    {
+      "code": "PUHCHXWJ",
+      "createdAt": 1796833669910,
+      "expiresAt": 1796920069910,
+      "used": false,
+      "usedAt": null,
+      "usedByDeviceId": null,
+      "createdByParentId": "parent-admin-01"
+    },
+    {
+      "code": "UK2UFMMT",
+      "createdAt": 1796833669927,
+      "expiresAt": 1796920069927,
+      "used": true,
+      "usedAt": 1796833669935,
+      "usedByDeviceId": "dev-78c7c216",
+      "createdByParentId": "parent-admin-01"
+    },
+    {
+      "code": "NMN4EXFQ",
+      "createdAt": 1796833669952,
+      "expiresAt": 1796920069952,
+      "used": true,
+      "usedAt": 1796833669959,
+      "usedByDeviceId": "dev-2e7308e0",
+      "createdByParentId": "parent-admin-01"
+    },
+    {
+      "code": "NBHN8WB8",
+      "createdAt": 1796833673001,
+      "expiresAt": 1796920073001,
+      "used": false,
+      "usedAt": null,
+      "usedByDeviceId": null,
+      "createdByParentId": "parent-test"
+    },
+    {
+      "code": "2AJCZJXC",
+      "createdAt": 1796833673084,
+      "expiresAt": 1796920073084,
+      "used": true,
+      "usedAt": 1796833673093,
+      "usedByDeviceId": "dev-971e4ac4",
+      "createdByParentId": "parent-test"
+    },
+    {
+      "code": "E9L24RC4",
+      "createdAt": 1796833703732,
+      "expiresAt": 1796920103732,
+      "used": false,
+      "usedAt": null,
+      "usedByDeviceId": null,
+      "createdByParentId": "parent-admin-01"
+    },
+    {
+      "code": "ZBR9AKVG",
+      "createdAt": 1796833703747,
+      "expiresAt": 1796920103747,
+      "used": true,
+      "usedAt": 1796833703755,
+      "usedByDeviceId": "dev-b00f5d22",
+      "createdByParentId": "parent-admin-01"
+    },
+    {
+      "code": "GD2RPWLE",
+      "createdAt": 1796833703772,
+      "expiresAt": 1796920103772,
+      "used": true,
+      "usedAt": 1796833703779,
+      "usedByDeviceId": "dev-bc3166ac",
+      "createdByParentId": "parent-admin-01"
+    },
+    {
+      "code": "KPGS83Q3",
+      "createdAt": 1796833704419,
+      "expiresAt": 1796920104419,
+      "used": false,
+      "usedAt": null,
+      "usedByDeviceId": null,
+      "createdByParentId": "parent-test"
+    },
+    {
+      "code": "MJNCNQDZ",
+      "createdAt": 1796833704500,
+      "expiresAt": 1796920104500,
+      "used": true,
+      "usedAt": 1796833704511,
+      "usedByDeviceId": "dev-c54a2179",
+      "createdByParentId": "parent-test"
     }
   ],
   "healthHistory": {
-    "dev-a89cac4a": [
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535289329,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535304339,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535319347,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535334359,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535349370,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535364376,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535379386,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535394398,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535409400,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535424415,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535439422,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535454430,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535469436,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535484446,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535499448,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535514450,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535529462,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535544465,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535559472,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535574473,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535589480,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535604484,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535619492,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-a89cac4a",
-        "collectedAt": 1795535634492,
-        "battery": {
-          "pct": 27.6,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 8.2,
-          "usedPct": 51.2,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 35.1,
-          "lastNetworkChangeAt": 1795153161393
-        },
-        "boot": {
-          "lastBootAt": 1795099161393,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904761393,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077561393,
-          "lastScanAt": 1795142361393,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156761393,
-              "trusted": true
-            }
-          ]
-        }
-      }
-    ],
-    "dev-4f1ee835": [
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535289329,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535304339,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535319347,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535334359,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535349370,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535364376,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535379386,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535394398,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535409400,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535424415,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535439422,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535454430,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535469436,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535484446,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535499448,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535514450,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535529462,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535544465,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535559472,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535574473,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535589480,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535604484,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535619492,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      },
-      {
-        "deviceId": "dev-4f1ee835",
-        "collectedAt": 1795535634492,
-        "battery": {
-          "pct": 28,
-          "charging": false,
-          "estimatedMinutesRemaining": 113,
-          "healthPct": 91,
-          "cycleCount": 243
-        },
-        "memory": {
-          "totalGb": 16,
-          "usedGb": 1.6,
-          "usedPct": 10,
-          "sustainedHighPct": false
-        },
-        "storage": [
-          {
-            "label": "C:",
-            "totalGb": 512,
-            "freeGb": 148,
-            "encrypted": true,
-            "smartStatus": "healthy"
-          }
-        ],
-        "connectivity": {
-          "online": true,
-          "type": "wifi",
-          "ssid": "HomeNetwork",
-          "signalPct": 78,
-          "latencyMs": 12.2,
-          "lastNetworkChangeAt": 1795153226765
-        },
-        "boot": {
-          "lastBootAt": 1795099226765,
-          "uptimeSeconds": 69420,
-          "lastBootDurationMs": 22400,
-          "unexpectedShutdownsLast30d": 0,
-          "restartPendingForUpdate": false
-        },
-        "windowsHealth": {
-          "version": "Windows 11 Home",
-          "build": "26100.3775",
-          "updateStatus": "up_to_date",
-          "pendingRestart": false,
-          "lastUpdateAt": 1794904826765,
-          "activationStatus": "activated"
-        },
-        "security": {
-          "defenderEnabled": true,
-          "definitionDate": 1795077626765,
-          "lastScanAt": 1795142426765,
-          "firewallEnabled": true,
-          "bitlockerEnabled": true,
-          "tpmPresent": true
-        },
-        "reliability": {
-          "appCrashes24h": 0,
-          "bsodLast30d": 0,
-          "lastBsodAt": null,
-          "failedServicesCount": 0,
-          "failedServiceNames": []
-        },
-        "peripherals": {
-          "usb": [],
-          "bluetooth": [
-            {
-              "id": "bt-headphones",
-              "name": "Sony WH-1000XM5",
-              "type": "bluetooth",
-              "connectedAt": 1795156826765,
-              "trusted": true
-            }
-          ]
-        }
-      }
-    ],
     "dev-e50a549b": [
       {
         "deviceId": "dev-e50a549b",
@@ -27506,6 +24398,474 @@
               "name": "Sony WH-1000XM5",
               "type": "bluetooth",
               "connectedAt": 1795567127826,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    ],
+    "dev-78c7c216": [
+      {
+        "deviceId": "dev-78c7c216",
+        "collectedAt": 1796833669935,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822869935
+        },
+        "boot": {
+          "lastBootAt": 1796768869935,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574469935,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747269935,
+          "lastScanAt": 1796812069935,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826469935,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    ],
+    "dev-2e7308e0": [
+      {
+        "deviceId": "dev-2e7308e0",
+        "collectedAt": 1796833669959,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822869959
+        },
+        "boot": {
+          "lastBootAt": 1796768869959,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574469959,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747269959,
+          "lastScanAt": 1796812069959,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826469959,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    ],
+    "dev-971e4ac4": [
+      {
+        "deviceId": "dev-971e4ac4",
+        "collectedAt": 1796833673093,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822873093
+        },
+        "boot": {
+          "lastBootAt": 1796768873093,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574473093,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747273093,
+          "lastScanAt": 1796812073093,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826473093,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    ],
+    "dev-b00f5d22": [
+      {
+        "deviceId": "dev-b00f5d22",
+        "collectedAt": 1796833703755,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822903755
+        },
+        "boot": {
+          "lastBootAt": 1796768903755,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574503755,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747303755,
+          "lastScanAt": 1796812103755,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826503755,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    ],
+    "dev-bc3166ac": [
+      {
+        "deviceId": "dev-bc3166ac",
+        "collectedAt": 1796833703779,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822903779
+        },
+        "boot": {
+          "lastBootAt": 1796768903779,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574503779,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747303779,
+          "lastScanAt": 1796812103779,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826503779,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    ],
+    "dev-c54a2179": [
+      {
+        "deviceId": "dev-c54a2179",
+        "collectedAt": 1796833704511,
+        "battery": {
+          "pct": 72,
+          "charging": false,
+          "estimatedMinutesRemaining": 190,
+          "healthPct": 91,
+          "cycleCount": 243
+        },
+        "memory": {
+          "totalGb": 16,
+          "usedGb": 7.4,
+          "usedPct": 46,
+          "sustainedHighPct": false
+        },
+        "storage": [
+          {
+            "label": "C:",
+            "totalGb": 512,
+            "freeGb": 148,
+            "encrypted": true,
+            "smartStatus": "healthy"
+          }
+        ],
+        "connectivity": {
+          "online": true,
+          "type": "wifi",
+          "ssid": "HomeNetwork",
+          "signalPct": 78,
+          "latencyMs": 14,
+          "lastNetworkChangeAt": 1796822904511
+        },
+        "boot": {
+          "lastBootAt": 1796768904511,
+          "uptimeSeconds": 64800,
+          "lastBootDurationMs": 22400,
+          "unexpectedShutdownsLast30d": 0,
+          "restartPendingForUpdate": false
+        },
+        "windowsHealth": {
+          "version": "Windows 11 Home",
+          "build": "26100.3775",
+          "updateStatus": "up_to_date",
+          "pendingRestart": false,
+          "lastUpdateAt": 1796574504511,
+          "activationStatus": "activated"
+        },
+        "security": {
+          "defenderEnabled": true,
+          "definitionDate": 1796747304511,
+          "lastScanAt": 1796812104511,
+          "firewallEnabled": true,
+          "bitlockerEnabled": true,
+          "tpmPresent": true
+        },
+        "reliability": {
+          "appCrashes24h": 0,
+          "bsodLast30d": 0,
+          "lastBsodAt": null,
+          "failedServicesCount": 0,
+          "failedServiceNames": []
+        },
+        "peripherals": {
+          "usb": [],
+          "bluetooth": [
+            {
+              "id": "bt-headphones",
+              "name": "Sony WH-1000XM5",
+              "type": "bluetooth",
+              "connectedAt": 1796826504511,
               "trusted": true
             }
           ]

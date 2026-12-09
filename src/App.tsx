@@ -351,7 +351,7 @@ export default function App() {
         <main style={{ maxWidth: 460, margin: '60px auto' }}>
           <header>
             <div>
-              <p>FAMILYGUARD PORTAL</p>
+              <p>HEXACORE PORTAL</p>
               <h1>Parent Sign In</h1>
             </div>
           </header>
@@ -394,7 +394,7 @@ export default function App() {
       <aside>
         <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <ShieldCheck size={22} color="#38bdf8" />
-          <span>FamilyGuard</span>
+          <span>HexaCore</span>
         </div>
         <div className="tenant">
           {cloud ? 'SUPABASE CLOUD' : 'SIMULATED FLEET'}
@@ -589,7 +589,7 @@ export default function App() {
 
               <p style={{ color: '#768398', fontSize: 13, marginBottom: 20 }}>
                 Enrollment codes are one-time use and expire after 15 minutes. Enter this code into
-                the FamilyGuard Windows Agent installer.
+                the HexaCore Windows Agent installer.
               </p>
 
               {codes.length === 0 ? (
@@ -675,7 +675,7 @@ export default function App() {
                   <div>
                     <b>3. Standard Windows Service</b>
                     <p style={{ margin: '4px 0 0', color: '#64748b' }}>
-                      FamilyGuard runs as an unhidden Windows service (<code>FamilyGuardAgent.exe</code>)
+                      HexaCore runs as an unhidden Windows service (<code>HexaCoreAgent.exe</code>)
                       visible in Task Manager and Services.msc.
                     </p>
                   </div>
@@ -717,7 +717,7 @@ export default function App() {
                 >
                   <h4 style={{ color: '#166534', display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 10px' }}>
                     <CheckCircle size={18} />
-                    What FamilyGuard Collects (Health Only)
+                    What HexaCore Collects (Health Only)
                   </h4>
                   <ul style={{ margin: 0, paddingLeft: 20, fontSize: 13, color: '#14532d', lineHeight: 1.8 }}>
                     <li>Battery health, percentage, cycle counts, charging state</li>
@@ -740,7 +740,7 @@ export default function App() {
                 >
                   <h4 style={{ color: '#991b1b', display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 10px' }}>
                     <EyeOff size={18} />
-                    What FamilyGuard NEVER Collects
+                    What HexaCore NEVER Collects
                   </h4>
                   <ul style={{ margin: 0, paddingLeft: 20, fontSize: 13, color: '#7f1d1d', lineHeight: 1.8 }}>
                     <li>Keystrokes, keylogging, or password inputs</li>

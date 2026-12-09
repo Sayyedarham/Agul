@@ -1,4 +1,4 @@
-// Shared types for the FamilyGuard ingest function. Mirrors the canonical
+// Shared types for the HexaCore ingest function. Mirrors the canonical
 // shapes in src/types/family.ts.
 
 export type HealthClass = 'healthy' | 'needs_attention' | 'offline';

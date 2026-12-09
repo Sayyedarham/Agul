@@ -1,4 +1,4 @@
-// FamilyGuard telemetry ingest. Called by the Python agent every 5 minutes
+// HexaCore telemetry ingest. Called by the Python agent every 5 minutes
 // with a Bearer device token. Writes the snapshot, evaluates alert rules
 // with 4h dedup, and updates device health/liveness.
 

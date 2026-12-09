@@ -1,23 +1,23 @@
 <#
 .SYNOPSIS
-    Builds the standalone FamilyGuardSetup.exe for Windows.
+    Builds the standalone HexaCoreSetup.exe for Windows.
 .DESCRIPTION
     Compiles the native Go agent with a hidden Windows GUI subsystem.
-    The resulting FamilyGuardSetup.exe can be distributed to other Windows PCs.
+    The resulting HexaCoreSetup.exe can be distributed to other Windows PCs.
     When double-clicked by an admin:
       1. Automatically requests Administrator elevation.
       2. Displays a clean graphical setup dialog (Server URL, Enrollment Code, Nickname).
-      3. Connects and enrolls the PC with your FamilyGuard Server.
-      4. Installs itself to C:\ProgramData\FamilyGuard\FamilyGuardAgent.exe.
+      3. Connects and enrolls the PC with your HexaCore Server.
+      4. Installs itself to C:\ProgramData\HexaCore\HexaCoreAgent.exe.
       5. Registers and starts the Windows Scheduled Task to run continuously in the background at boot and logon.
 #>
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "Building FamilyGuardSetup.exe..." -ForegroundColor Cyan
+Write-Host "Building HexaCoreSetup.exe..." -ForegroundColor Cyan
 
 $agentDir = Join-Path $PSScriptRoot "agent"
-$outputExe = Join-Path $PSScriptRoot "FamilyGuardSetup.exe"
+$outputExe = Join-Path $PSScriptRoot "HexaCoreSetup.exe"
 
 Push-Location $agentDir
 try {
