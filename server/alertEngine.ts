@@ -156,6 +156,31 @@ export const ALERT_RULES: AlertRule[] = [
       return null;
     },
   },
+  {
+    id: 'THERM-CRIT',
+    severity: 'critical',
+    dedupWindowMs: FOUR_HOURS,
+    check: (s) => {
+      const temp = s.thermals?.cpuTempC;
+      if (temp !== null && temp !== undefined && temp >= 85) {
+        return `CPU temperature is critically high (${temp}°C) – risk of thermal shutdown.`;
+      }
+      return null;
+    },
+  },
+  {
+    id: 'FAN-FAIL',
+    severity: 'critical',
+    dedupWindowMs: FOUR_HOURS,
+    check: (s) => {
+      const temp = s.thermals?.cpuTempC;
+      const rpm = s.thermals?.fanRpm;
+      if (rpm === 0 && temp !== null && temp !== undefined && temp >= 70) {
+        return `Cooling fan is at 0 RPM while CPU is at ${temp}°C.`;
+      }
+      return null;
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------

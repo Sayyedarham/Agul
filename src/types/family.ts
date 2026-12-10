@@ -22,6 +22,8 @@ export interface DriveHealth {
   freeGb: number;
   encrypted: boolean;
   smartStatus: 'healthy' | 'caution' | 'failing' | 'unknown';
+  tempC?: number | null;
+  wearPct?: number | null;
 }
 
 export interface BatterySnapshot {
@@ -37,6 +39,7 @@ export interface MemorySnapshot {
   usedGb: number;
   usedPct: number; // 0-100
   sustainedHighPct: boolean; // true if >85% for >15 min
+  speedMhz?: number | null; // e.g. 3200, 4800
 }
 
 export interface ConnectivitySnapshot {
@@ -107,11 +110,18 @@ export interface HealthSnapshot {
   security: SecuritySnapshot;
   reliability: ReliabilitySnapshot;
   peripherals: PeripheralsSnapshot;
-  // Optional performance extras reported by the Python agent.
+  // Optional performance extras reported by the Python/Windows agent.
   cpu?: {
     model: string;
     cores: number;
     loadPct: number; // 0-100
+    clockGhz?: number | null;
+  };
+  thermals?: {
+    cpuTempC: number | null;
+    gpuTempC?: number | null;
+    fanRpm: number | null;
+    throttling?: boolean;
   };
   processes?: {
     name: string;

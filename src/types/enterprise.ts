@@ -23,7 +23,11 @@ export interface LabWorkstation {
   status: 'healthy' | 'warning' | 'critical' | 'offline';
   cpuLoadPct: number;
   thermalC: number;
+  gpuTempC?: number;
+  fanRpm?: number;
   ramPressurePct: number;
+  ramSpeedMhz?: number;
+  throttling?: boolean;
   amcActive: boolean;
   lastSeen: string;
 }

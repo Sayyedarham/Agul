@@ -129,13 +129,41 @@ export async function generateRepairBrief(
       detectedProblems.push(`High CPU package temperature (${ws.thermalC}°C).`);
       symptomTerms.push(`thermal temperature hot 80c fan throttling ${ws.thermalC}c`);
     }
+    if (ws.gpuTempC !== undefined && ws.gpuTempC >= 85) {
+      detectedProblems.push(`High GPU temperature (${ws.gpuTempC}°C).`);
+      symptomTerms.push(`thermal gpu overheat ${ws.gpuTempC}c`);
+    }
+    if (ws.fanRpm !== undefined && ws.fanRpm === 0 && ws.thermalC >= 70) {
+      detectedProblems.push(`Cooling fan at 0 RPM while CPU is at ${ws.thermalC}°C.`);
+      symptomTerms.push('fan rpm 0rpm cooling seized bearing overheat');
+    }
+    if (ws.throttling) {
+      detectedProblems.push('CPU/GPU thermal throttling detected.');
+      symptomTerms.push('throttling thermal shutdown');
+    }
     if (ws.ramPressurePct >= 80) {
       detectedProblems.push(`Sustained RAM pressure (${ws.ramPressurePct}%).`);
       symptomTerms.push(`ram memory pressure 80% sluggish`);
     }
+    if (ws.ramSpeedMhz !== undefined && ws.ramSpeedMhz < 2133) {
+      detectedProblems.push(`Low RAM clock speed detected (${ws.ramSpeedMhz} MHz).`);
+      symptomTerms.push('ram speed mhz sodimm channel fault');
+    }
     if (ws.status === 'offline') {
       detectedProblems.push('Device is currently offline.');
-      symptomTerms.push('offline power no boot ac adapter nic wifi');
+      if (ws.thermalC >= 85 || ws.throttling || (ws.fanRpm === 0 && ws.thermalC >= 70)) {
+        detectedProblems.push(
+          `Pre-offline telemetry indicates likely thermal trip/shutdown (last temp ${ws.thermalC}°C, fan ${ws.fanRpm ?? 'N/A'} RPM).`
+        );
+        symptomTerms.push('offline shutdown thermal throttling trip before fault power off');
+      } else if (ws.ramPressurePct >= 90) {
+        detectedProblems.push(
+          `Pre-offline telemetry indicates severe RAM pressure (${ws.ramPressurePct}%) prior to disconnect.`
+        );
+        symptomTerms.push('offline ram memory freeze oom shutdown');
+      } else {
+        symptomTerms.push('offline power no boot ac adapter nic wifi');
+      }
     }
   }
 

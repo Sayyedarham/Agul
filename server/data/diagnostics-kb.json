@@ -135,6 +135,60 @@
       ],
       "estimatedParts": ["No replacement parts anticipated"],
       "severity": "warning"
+    },
+    {
+      "id": "sym-fan-failure",
+      "category": "thermal",
+      "symptom": "Cooling fan speed at 0 RPM or abnormally low RPM while CPU/GPU temperature rises above 75C",
+      "keywords": ["fan", "rpm", "0rpm", "cooling", "seized", "bearing", "airflow", "vent", "overheat", "thermal"],
+      "probableCauses": [
+        "Seized or electrically failed cooling fan motor",
+        "Disconnected or damaged 4-pin PWM fan header",
+        "Heavy dust/lint obstruction jamming fan blades"
+      ],
+      "repairGuide": [
+        "Power off immediately to prevent permanent CPU/GPU thermal damage.",
+        "Open chassis, inspect fan blades for physical obstruction, and verify PWM cable seating.",
+        "Replace cooling fan assembly if blades do not spin freely or RPM remains 0 under load."
+      ],
+      "estimatedParts": ["OEM Cooling Fan Assembly"],
+      "severity": "critical"
+    },
+    {
+      "id": "sym-ram-speed-hardware",
+      "category": "memory",
+      "symptom": "RAM running below rated MHz speed, single-channel fallback, or memory-induced unexpected shutdown",
+      "keywords": ["ram", "speed", "mhz", "sodimm", "channel", "xmp", "jedec", "memory", "fault", "shutdown"],
+      "probableCauses": [
+        "One SODIMM stick failed or unseated, forcing single-channel or safe-mode JEDEC clock",
+        "Mismatched RAM module speeds or timings",
+        "Corrupted BIOS/UEFI memory training profile"
+      ],
+      "repairGuide": [
+        "Reseat both SODIMM modules and clean gold contacts with isopropyl alcohol.",
+        "Test each RAM stick individually in known-good slot using MemTest86 / Windows Memory Diagnostic.",
+        "Reset BIOS/UEFI to defaults and verify rated MHz in telemetry."
+      ],
+      "estimatedParts": ["Compatible DDR4/DDR5 SODIMM Module"],
+      "severity": "warning"
+    },
+    {
+      "id": "sym-pre-offline-thermal-shutdown",
+      "category": "power",
+      "symptom": "Laptop went offline unexpectedly following high temperature, thermal throttling, or 0 RPM fan telemetry",
+      "keywords": ["offline", "shutdown", "thermal", "throttling", "trip", "before", "fault", "power off", "critical"],
+      "probableCauses": [
+        "Hardware thermal trip (TJMax exceeded) triggered emergency power-off",
+        "VRM or battery protection cutoff due to excessive heat",
+        "Sustained CPU/GPU overload combined with cooling failure"
+      ],
+      "repairGuide": [
+        "Review last-known pre-offline telemetry (CPU/GPU temp, fan RPM, throttling flag).",
+        "Do not repeatedly power on until heatsink, fan, and thermal paste are inspected.",
+        "Perform full thermal service and run 10-minute stress test before returning to service."
+      ],
+      "estimatedParts": ["Thermal Paste (1g)", "Cooling Fan Assembly (if 0 RPM)"],
+      "severity": "critical"
     }
   ]
 }
