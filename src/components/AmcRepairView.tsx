@@ -9,19 +9,24 @@ import {
 } from 'lucide-react';
 import type { RepairOrder, RepairTechBrief } from '../types/enterprise.ts';
 import { AiRepairBriefPanel } from './AiAgentPanel.tsx';
+import { useAuth } from '../context/AuthContext.tsx';
 
 interface AmcRepairViewProps {
   onToast: (msg: string) => void;
 }
 
 export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
+  const { user, token } = useAuth();
   const [orders, setOrders] = useState<RepairOrder[]>([]);
   const [brief, setBrief] = useState<RepairTechBrief | null>(null);
 
   const loadBrief = async (deviceId: string) => {
     const res = await fetch('/api/enterprise/ai/repair-brief', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify({ deviceId }),
     });
     if (res.ok) {
@@ -31,7 +36,9 @@ export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
   };
 
   const loadOrders = () => {
-    fetch('/api/enterprise/repairs')
+    fetch('/api/enterprise/repairs', {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    })
       .then((r) => r.json())
       .then((d) => {
         if (d.orders) setOrders(d.orders);
@@ -49,7 +56,10 @@ export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
   ) => {
     const res = await fetch(`/api/enterprise/repairs/${id}`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify({ action }),
     });
     if (res.ok) {
@@ -126,7 +136,8 @@ export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
                 <Bot className="h-3.5 w-3.5 text-cyan-400" />
                 AI Repair Brief
               </button>
-              {order.status === 'quoted' && (
+              {order.status === 'quoted' &&
+                (user?.role === 'admin' || user?.role === 'department') && (
                 <button
                   onClick={() => handleAction(order.id, 'approve')}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 px-3 py-1.5 text-xs font-medium text-cyan-300"
@@ -135,7 +146,8 @@ export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
                   Approve Quote
                 </button>
               )}
-              {order.status === 'approved' && (
+              {order.status === 'approved' &&
+                (user?.role === 'admin' || user?.role === 'field_technician') && (
                 <button
                   onClick={() => handleAction(order.id, 'dispatch')}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 px-3 py-1.5 text-xs font-medium text-indigo-300"
@@ -144,7 +156,10 @@ export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
                   Dispatch Tech
                 </button>
               )}
-              {order.status === 'dispatched' && (
+              {order.status === 'dispatched' &&
+                (user?.role === 'admin' ||
+                  user?.role === 'lab' ||
+                  user?.role === 'field_technician') && (
                 <button
                   onClick={() => handleAction(order.id, 'retest')}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-3 py-1.5 text-xs font-medium text-amber-300"
@@ -153,7 +168,8 @@ export default function AmcRepairView({ onToast }: AmcRepairViewProps) {
                   Run Thermal Retest
                 </button>
               )}
-              {order.status === 'retesting' && (
+              {order.status === 'retesting' &&
+                (user?.role === 'admin' || user?.role === 'field_technician') && (
                 <button
                   onClick={() => handleAction(order.id, 'complete')}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-3 py-1.5 text-xs font-medium text-emerald-300"

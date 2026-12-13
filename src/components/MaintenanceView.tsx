@@ -11,26 +11,30 @@ import type {
   RemediationCommand,
   ScanDiffItem,
 } from '../types/enterprise.ts';
+import { useAuth } from '../context/AuthContext.tsx';
 
 interface MaintenanceViewProps {
   onToast: (msg: string) => void;
 }
 
 export default function MaintenanceView({ onToast }: MaintenanceViewProps) {
+  const { user, token } = useAuth();
   const [commands, setCommands] = useState<RemediationCommand[]>([]);
   const [diffs, setDiffs] = useState<ScanDiffItem[]>([]);
   const [testResult, setTestResult] = useState<GuidedTestResult | null>(null);
   const [runningTest, setRunningTest] = useState(false);
 
   useEffect(() => {
-    fetch('/api/enterprise/maintenance')
+    fetch('/api/enterprise/maintenance', {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    })
       .then((r) => r.json())
       .then((d) => {
         if (d.remediationCommands) setCommands(d.remediationCommands);
         if (d.scanDiffs) setDiffs(d.scanDiffs);
       })
       .catch(() => {});
-  }, []);
+  }, [token]);
 
   const copyCommand = (cmd: string) => {
     navigator.clipboard?.writeText(cmd);
@@ -42,7 +46,10 @@ export default function MaintenanceView({ onToast }: MaintenanceViewProps) {
     try {
       const res = await fetch('/api/enterprise/guided-test', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({ testName }),
       });
       const data = await res.json();
@@ -67,7 +74,8 @@ export default function MaintenanceView({ onToast }: MaintenanceViewProps) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {['Thermal & CPU Stress', 'Disk SMART & Free Space', 'Network Latency Probe'].map(
+            {['admin', 'lab', 'computer'].includes(String(user?.role)) &&
+            ['Thermal & CPU Stress', 'Disk SMART & Free Space', 'Network Latency Probe'].map(
               (name) => (
                 <button
                   key={name}

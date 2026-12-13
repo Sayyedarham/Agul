@@ -9,11 +9,23 @@ import { agentAdapter } from './server/agentAdapter.ts';
 import {
   advanceRepairOrder,
   createRepairOrder,
+  createRole,
+  createRoleTask,
   getEnterpriseFleet,
   getMaintenanceData,
   listRepairOrders,
+  listRoles,
+  listTasksForRole,
   runGuidedTest,
+  updateRoleTaskStatus,
 } from './server/enterpriseStore.ts';
+import {
+  getUserByToken,
+  listDemoAccounts,
+  loginAsDemoRole,
+  loginWithCredentials,
+  logoutToken,
+} from './server/authStore.ts';
 import {
   diagnoseSymptoms,
   generateFleetSummary,
@@ -25,6 +37,24 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
+const demoAuthEnabled = process.env.DEMO_AUTH_ENABLED !== 'false';
+
+function getAuthenticatedUser(req: express.Request) {
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+  return getUserByToken(token);
+}
+
+function requireAuthenticated(
+  req: express.Request,
+  res: express.Response,
+): ReturnType<typeof getAuthenticatedUser> {
+  const user = getAuthenticatedUser(req);
+  if (!user) {
+    res.status(401).json({ error: 'Authentication required.' });
+  }
+  return user;
+}
 
 async function bootstrap() {
   const app = express();
@@ -32,6 +62,46 @@ async function bootstrap() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: Date.now() });
+  });
+
+  app.get('/api/auth/demo-accounts', (_req, res) => {
+    res.json({ accounts: listDemoAccounts() });
+  });
+
+  app.post('/api/auth/login', (req, res) => {
+    const { email, password, role } = req.body ?? {};
+    if (!demoAuthEnabled) {
+      res.status(503).json({
+        error: 'Demo authentication is disabled. Configure production authentication.',
+      });
+      return;
+    }
+    const result = role
+      ? loginAsDemoRole(String(role))
+      : loginWithCredentials(String(email ?? ''), String(password ?? ''));
+    if (!result) {
+      res.status(401).json({ error: 'Invalid credentials or role' });
+      return;
+    }
+    res.json(result);
+  });
+
+  app.get('/api/auth/me', (req, res) => {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+    const user = getUserByToken(token);
+    if (!user) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    res.json({ user });
+  });
+
+  app.post('/api/auth/logout', (req, res) => {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+    logoutToken(token);
+    res.json({ ok: true });
   });
 
   app.get('/api/fleet', (_req, res) => {
@@ -296,29 +366,161 @@ async function bootstrap() {
   // -------------------------------------------------------------------------
   // Enterprise Fleet, AMC & Maintenance API
   // -------------------------------------------------------------------------
-  app.get('/api/enterprise/fleet', (_req, res) => {
-    res.json(getEnterpriseFleet());
+  app.get('/api/enterprise/fleet', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    res.json(getEnterpriseFleet(authUser.role, authUser.scopeId));
   });
 
-  app.get('/api/enterprise/repairs', (_req, res) => {
-    res.json({ orders: listRepairOrders() });
+  app.get('/api/enterprise/roles', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    res.json({ roles: listRoles() });
+  });
+
+  app.post('/api/enterprise/roles', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    if (authUser.role !== 'admin') {
+      res.status(403).json({ error: 'Only administrators can create roles.' });
+      return;
+    }
+    const { id, label, scope, canApproveAmc, canDispatchTech, canRunRemediation } = req.body ?? {};
+    if (!id || !label) {
+      res.status(400).json({ error: 'id and label are required' });
+      return;
+    }
+    const role = createRole({
+      id: String(id),
+      label: String(label),
+      scope: scope ? String(scope) : undefined,
+      canApproveAmc: Boolean(canApproveAmc),
+      canDispatchTech: Boolean(canDispatchTech),
+      canRunRemediation: Boolean(canRunRemediation),
+    });
+    res.status(201).json({ role });
+  });
+
+  app.get('/api/enterprise/tasks', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    res.json({ tasks: listTasksForRole(authUser.role, authUser.scopeId) });
+  });
+
+  app.post('/api/enterprise/tasks', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    if (authUser.role !== 'admin' && authUser.role !== 'department') {
+      res.status(403).json({ error: 'Only administrators and department heads can assign tasks.' });
+      return;
+    }
+    const { title, description, assignedRole, assignedScopeId, createdByRole, priority } = req.body ?? {};
+    if (!title || !assignedRole) {
+      res.status(400).json({ error: 'title and assignedRole are required' });
+      return;
+    }
+    if (authUser.role === 'department') {
+      const requestedScope = assignedScopeId ? String(assignedScopeId) : authUser.scopeId;
+      if (requestedScope !== authUser.scopeId) {
+        res.status(403).json({ error: 'Department users cannot assign tasks outside their scope.' });
+        return;
+      }
+    }
+    const task = createRoleTask({
+      title: String(title),
+      description: description ? String(description) : undefined,
+      assignedRole: String(assignedRole),
+      assignedScopeId: assignedScopeId ? String(assignedScopeId) : undefined,
+      createdByRole: String(createdByRole || 'admin'),
+      priority: priority === 'low' || priority === 'high' ? priority : 'medium',
+    });
+    res.status(201).json({ task });
+  });
+
+  app.patch('/api/enterprise/tasks/:id', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    const { status } = req.body ?? {};
+    if (!['pending', 'in_progress', 'completed'].includes(status)) {
+      res.status(400).json({ error: 'Invalid status' });
+      return;
+    }
+    const scopedTasks = listTasksForRole(authUser.role, authUser.scopeId);
+    if (authUser.role !== 'admin' && !scopedTasks.some((task) => task.id === req.params.id)) {
+      res.status(403).json({ error: 'This task is outside your assigned role or scope.' });
+      return;
+    }
+    const updated = updateRoleTaskStatus(req.params.id, status);
+    if (!updated) {
+      res.status(404).json({ error: 'Task not found' });
+      return;
+    }
+    res.json({ task: updated });
+  });
+
+  app.get('/api/enterprise/repairs', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    if (authUser.role === 'admin') {
+      res.json({ orders: listRepairOrders() });
+      return;
+    }
+    const scopedIds = new Set(
+      getEnterpriseFleet(authUser.role, authUser.scopeId).workstations.map((ws) => ws.id)
+    );
+    res.json({
+      orders: listRepairOrders().filter((order) => scopedIds.has(order.deviceId)),
+    });
   });
 
   app.post('/api/enterprise/repairs', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    if (!['admin', 'department', 'lab', 'computer'].includes(String(authUser.role))) {
+      res.status(403).json({ error: 'This role cannot create repair orders.' });
+      return;
+    }
     const { deviceId, deviceName, faultSummary, amcCovered } = req.body ?? {};
     if (!deviceId || !deviceName || !faultSummary) {
       res.status(400).json({ error: 'deviceId, deviceName, and faultSummary are required.' });
       return;
+    }
+    if (authUser.role !== 'admin') {
+      const scopedFleet = getEnterpriseFleet(authUser.role, authUser.scopeId).workstations;
+      if (!scopedFleet.some((workstation) => workstation.id === String(deviceId))) {
+        res.status(403).json({ error: 'This workstation is outside your assigned scope.' });
+        return;
+      }
     }
     const order = createRepairOrder({ deviceId, deviceName, faultSummary, amcCovered });
     res.status(201).json({ order });
   });
 
   app.patch('/api/enterprise/repairs/:id', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
     const { action, technicianName, partsReplaced, afterTempC } = req.body ?? {};
     if (!['approve', 'dispatch', 'retest', 'complete'].includes(action)) {
       res.status(400).json({ error: 'Invalid repair workflow action.' });
       return;
+    }
+    const allowedByAction: Record<string, string[]> = {
+      approve: ['admin', 'department'],
+      dispatch: ['admin', 'field_technician'],
+      retest: ['admin', 'lab', 'field_technician'],
+      complete: ['admin', 'field_technician'],
+    };
+    if (!allowedByAction[action].includes(String(authUser.role))) {
+      res.status(403).json({ error: `Your role cannot perform the ${action} repair action.` });
+      return;
+    }
+    if (authUser.role !== 'admin') {
+      const order = listRepairOrders().find((item) => item.id === req.params.id);
+      const scopedFleet = getEnterpriseFleet(authUser.role, authUser.scopeId).workstations;
+      if (!order || !scopedFleet.some((workstation) => workstation.id === order.deviceId)) {
+        res.status(403).json({ error: 'This repair is outside your assigned scope.' });
+        return;
+      }
     }
     const order = advanceRepairOrder(req.params.id, action, {
       technicianName,
@@ -332,26 +534,44 @@ async function bootstrap() {
     res.json({ order });
   });
 
-  app.get('/api/enterprise/maintenance', (_req, res) => {
+  app.get('/api/enterprise/maintenance', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
     res.json(getMaintenanceData());
   });
 
   app.post('/api/enterprise/guided-test', (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    if (!['admin', 'lab', 'computer'].includes(String(authUser.role))) {
+      res.status(403).json({ error: 'Your role cannot run guided tests.' });
+      return;
+    }
     const testName = req.body?.testName || 'Full System Baseline';
     res.json({ result: runGuidedTest(testName) });
   });
 
   app.post('/api/enterprise/ai/summary', async (req, res) => {
-    const role = req.body?.role || 'central_it_director';
-    const summary = await generateFleetSummary(role);
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
+    const summary = await generateFleetSummary(authUser.role, authUser.scopeId);
     res.json({ summary });
   });
 
   app.post('/api/enterprise/ai/repair-brief', async (req, res) => {
+    const authUser = requireAuthenticated(req, res);
+    if (!authUser) return;
     const deviceId = req.body?.deviceId;
     if (!deviceId) {
       res.status(400).json({ error: 'deviceId is required.' });
       return;
+    }
+    if (authUser.role !== 'admin') {
+      const scopedFleet = getEnterpriseFleet(authUser.role, authUser.scopeId).workstations;
+      if (!scopedFleet.some((workstation) => workstation.id === String(deviceId))) {
+        res.status(403).json({ error: 'This workstation is outside your assigned scope.' });
+        return;
+      }
     }
     const brief = await generateRepairBrief(deviceId);
     res.json({ brief });

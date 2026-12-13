@@ -1,0 +1,30 @@
+:root {
+  /* Apex Brand & Surface Tokens */
+  --apex-navy: #142338;
+  --apex-navy-hover: #20344D;
+  --apex-navy-selected: #263B53;
+  --apex-teal: #0D9488;
+  --apex-blue: #2563EB;
+
+  --apex-bg: #F5F7FA;
+  --apex-card: #FFFFFF;
+  --apex-text: #172033;
+  --apex-text-secondary: #64748B;
+  --apex-border: #E5EAF0;
+
+  /* Status Tokens */
+  --apex-success: #16A34A;
+  --apex-warning: #D97706;
+  --apex-critical: #DC2626;
+  --apex-offline: #64748B;
+
+  /* Layout Tokens */
+  --apex-sidebar-width: 250px;
+  --apex-sidebar-collapsed: 76px;
+  --apex-topbar-height: 64px;
+  --apex-content-max: 1600px;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

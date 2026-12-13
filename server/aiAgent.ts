@@ -20,9 +20,10 @@ function getGeminiClient(): GoogleGenAI | null {
 }
 
 export async function generateFleetSummary(
-  role: UserRole = 'central_it_director'
+  role: UserRole = 'central_it_director',
+  scopeId?: string
 ): Promise<AiFleetSummary> {
-  const { workstations } = getEnterpriseFleet();
+  const { workstations } = getEnterpriseFleet(role, scopeId);
   const orders = listRepairOrders();
   const roleDef = ROLES.find((r) => r.id === role) ?? ROLES[0];
 

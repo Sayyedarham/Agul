@@ -1,8 +1,10 @@
 export type UserRole =
-  | 'central_it_director'
-  | 'department_hod'
-  | 'lab_guardian'
-  | 'field_technician';
+  | 'admin'
+  | 'department'
+  | 'lab'
+  | 'computer'
+  | 'field_technician'
+  | (string & {});
 
 export interface RoleDefinition {
   id: UserRole;
@@ -11,6 +13,31 @@ export interface RoleDefinition {
   canApproveAmc: boolean;
   canDispatchTech: boolean;
   canRunRemediation: boolean;
+  canCreateRoles?: boolean;
+  canAssignTasks?: boolean;
+}
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  roleLabel: string;
+  scopeId?: string;
+  scopeLabel: string;
+}
+
+export interface RoleTask {
+  id: string;
+  title: string;
+  description: string;
+  assignedRole: UserRole;
+  assignedScopeId?: string;
+  createdByRole: UserRole;
+  priority: 'low' | 'medium' | 'high';
+  status: 'pending' | 'in_progress' | 'completed';
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface LabWorkstation {
@@ -71,12 +98,30 @@ export interface ScanDiffItem {
 
 export interface GuidedTestResult {
   id: string;
+  deviceId?: string;
   testName: string;
   status: 'passed' | 'warning' | 'failed';
   durationMs: number;
   summary: string;
   metrics: Record<string, string | number>;
   ranAt: string;
+}
+
+export interface TelemetryEvent {
+  id: string;
+  deviceId: string;
+  eventType: 'CHECKIN' | 'THERMAL_SPIKE' | 'MEM_PRESSURE' | 'BSOD' | 'SECURITY_CHANGE';
+  summary: string;
+  createdAt: string;
+}
+
+export interface MaintenanceOutreachLog {
+  id: string;
+  deviceId: string;
+  channel: 'SYSTEM_ALERT' | 'REPAIR_CONCERN' | 'AMC_APPROVAL' | 'TECH_DISPATCH';
+  status: string;
+  summary: string;
+  createdAt: string;
 }
 
 export interface AiFleetSummary {

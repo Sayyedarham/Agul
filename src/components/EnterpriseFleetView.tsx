@@ -14,6 +14,9 @@ import type {
   UserRole,
 } from '../types/enterprise.ts';
 import { AiFleetSummaryPanel } from './AiAgentPanel.tsx';
+import { useAuth } from '../context/AuthContext.tsx';
+import { RoleTasksPanel } from './RoleTasksPanel.tsx';
+import { ComputerDashboard } from './ComputerDashboard.tsx';
 
 interface EnterpriseFleetViewProps {
   onBookRepair: (ws: LabWorkstation) => void;
@@ -22,20 +25,27 @@ interface EnterpriseFleetViewProps {
 export default function EnterpriseFleetView({
   onBookRepair,
 }: EnterpriseFleetViewProps) {
+  const { user, token } = useAuth();
+  const activeRole: UserRole = user?.role ?? 'admin';
+  const scopeId = user?.scopeId;
+
   const [organization, setOrganization] = useState('Apex University');
   const [roles, setRoles] = useState<RoleDefinition[]>([]);
-  const [activeRole, setActiveRole] = useState<UserRole>('central_it_director');
   const [workstations, setWorkstations] = useState<LabWorkstation[]>([]);
+  const [selectedWorkstation, setSelectedWorkstation] = useState<LabWorkstation | null>(null);
   const [campusFilter, setCampusFilter] = useState<'all' | 'North Campus' | 'South Campus'>('all');
   const [aiSummary, setAiSummary] = useState<AiFleetSummary | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
 
-  const loadAiSummary = (role: UserRole) => {
+  const loadAiSummary = () => {
     setAiLoading(true);
     fetch('/api/enterprise/ai/summary', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ role }),
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({}),
     })
       .then((r) => r.json())
       .then((d) => {
@@ -46,24 +56,54 @@ export default function EnterpriseFleetView({
   };
 
   useEffect(() => {
-    loadAiSummary(activeRole);
-  }, [activeRole]);
+    if (activeRole !== 'computer') loadAiSummary();
+  }, [activeRole, token]);
 
   useEffect(() => {
-    fetch('/api/enterprise/fleet')
+    fetch('/api/enterprise/fleet', {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    })
       .then((r) => r.json())
       .then((data) => {
         if (data.organization) setOrganization(data.organization);
         if (data.roles) setRoles(data.roles);
-        if (data.workstations) setWorkstations(data.workstations);
+        if (data.workstations) {
+          setWorkstations(data.workstations);
+          setSelectedWorkstation((selected) =>
+            selected ? data.workstations.find((ws: LabWorkstation) => ws.id === selected.id) ?? null : null
+          );
+        }
       })
       .catch(() => {});
-  }, []);
+  }, [activeRole, scopeId, token]);
 
   const currentRole = roles.find((r) => r.id === activeRole);
   const filtered = workstations.filter((ws) =>
     campusFilter === 'all' ? true : ws.campus === campusFilter
   );
+  const isComputer = activeRole === 'computer';
+  const isLab = activeRole === 'lab';
+  const isDepartment = activeRole === 'department';
+  const isAdmin = activeRole === 'admin';
+  const counts = {
+    healthy: filtered.filter((ws) => ws.status === 'healthy').length,
+    warning: filtered.filter((ws) => ws.status === 'warning').length,
+    critical: filtered.filter((ws) => ws.status === 'critical').length,
+    offline: filtered.filter((ws) => ws.status === 'offline').length,
+  };
+  const labSummaries = Array.from(
+    new Map(
+      workstations.map((ws) => [
+        ws.labName,
+        workstations.filter((item) => item.labName === ws.labName),
+      ])
+    ).entries()
+  ).map(([labName, items]) => ({
+    labName,
+    total: items.length,
+    attention: items.filter((item) => item.status === 'warning' || item.status === 'critical').length,
+    offline: items.filter((item) => item.status === 'offline').length,
+  }));
 
   const statusBadge = (status: LabWorkstation['status']) => {
     switch (status) {
@@ -98,47 +138,140 @@ export default function EnterpriseFleetView({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5">
+          <div className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100">
             <Shield className="h-4 w-4 text-cyan-400" />
-            <select
-              value={activeRole}
-              onChange={(e) => setActiveRole(e.target.value as UserRole)}
-              className="bg-transparent text-sm text-slate-100 focus:outline-none"
-            >
-              {roles.map((role) => (
-                <option key={role.id} value={role.id} className="bg-slate-900">
-                  {role.label}
-                </option>
-              ))}
-            </select>
+            <span>{user?.roleLabel ?? activeRole}</span>
           </div>
 
-          <select
-            value={campusFilter}
-            onChange={(e) => setCampusFilter(e.target.value as any)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:outline-none"
-          >
-            <option value="all">All Campuses ({workstations.length})</option>
-            <option value="North Campus">North Campus (20)</option>
-            <option value="South Campus">South Campus (20)</option>
-          </select>
+          {activeRole !== 'computer' && (
+            <select
+              value={campusFilter}
+              onChange={(e) => setCampusFilter(e.target.value as any)}
+              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:outline-none"
+            >
+              <option value="all">All Campuses ({workstations.length})</option>
+              <option value="North Campus">North Campus (20)</option>
+              <option value="South Campus">South Campus (20)</option>
+            </select>
+          )}
         </div>
       </div>
 
-      {/* AI Lab & Admin Summary */}
-      <AiFleetSummaryPanel
-        summary={aiSummary}
-        loading={aiLoading}
-        onRefresh={() => loadAiSummary(activeRole)}
-      />
+      {!isComputer && (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            ['Healthy', counts.healthy, 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10'],
+            ['Needs attention', counts.warning, 'text-amber-400 border-amber-500/20 bg-amber-500/10'],
+            ['Critical', counts.critical, 'text-rose-400 border-rose-500/20 bg-rose-500/10'],
+            ['Offline', counts.offline, 'text-slate-300 border-slate-700 bg-slate-800/60'],
+          ].map(([label, value, classes]) => (
+            <div key={String(label)} className={`rounded-xl border p-4 ${classes}`}>
+              <div className="text-xs text-slate-400">{label}</div>
+              <div className="mt-1 text-2xl font-semibold">{value}</div>
+            </div>
+          ))}
+        </div>
+      )}
 
-      {/* 40-Workstation Lab Guardian Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {(isAdmin || isDepartment) && (
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <h3 className="text-sm font-semibold text-white">
+                {isAdmin ? 'Campus & Lab Overview' : 'Department Lab Overview'}
+              </h3>
+              <p className="text-xs text-slate-400 mt-1">
+                {isAdmin
+                  ? 'Choose the organization level that needs attention.'
+                  : 'All labs in your department are shown within your assigned scope.'}
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            {labSummaries
+              .filter((lab) =>
+                isDepartment ? workstations.some((ws) => ws.labName === lab.labName) : true
+              )
+              .map((lab) => (
+                <div key={lab.labName} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
+                  <div className="text-xs font-semibold text-slate-200">{lab.labName}</div>
+                  <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
+                    <span>{lab.total} computers</span>
+                    <span className={lab.attention ? 'text-amber-400' : 'text-emerald-400'}>
+                      {lab.attention} attention
+                    </span>
+                  </div>
+                  {lab.offline > 0 && (
+                    <div className="mt-1 text-xs text-slate-500">{lab.offline} offline</div>
+                  )}
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
+
+      {activeRole !== 'computer' && (
+        <>
+          <RoleTasksPanel
+            currentRole={activeRole}
+            scopeId={scopeId}
+            roles={roles}
+            onRoleCreated={(newRole) => setRoles((prev) => [...prev, newRole])}
+          />
+          <AiFleetSummaryPanel
+            summary={aiSummary}
+            loading={aiLoading}
+            onRefresh={loadAiSummary}
+          />
+        </>
+      )}
+
+      {activeRole === 'computer' ? (
+        <div className="space-y-6">
+          <ComputerDashboard
+            workstation={workstations[0]}
+            onCreateRepairOrder={onBookRepair}
+          />
+          <RoleTasksPanel
+            currentRole={activeRole}
+            scopeId={scopeId}
+            roles={roles}
+            onRoleCreated={(newRole) => setRoles((prev) => [...prev, newRole])}
+          />
+        </div>
+      ) : selectedWorkstation ? (
+        <ComputerDashboard
+          workstation={selectedWorkstation}
+          onCreateRepairOrder={onBookRepair}
+          onBack={() => setSelectedWorkstation(null)}
+        />
+      ) : (
+        <>
+          {isLab && workstations[0] && (
+            <div className="flex items-center justify-between rounded-xl border border-violet-500/20 bg-violet-500/10 px-4 py-3">
+              <div>
+                <div className="text-sm font-semibold text-violet-200">{workstations[0].labName}</div>
+                <div className="text-xs text-slate-400">
+                  Guardian view · {workstations.length} connected workstations
+                </div>
+              </div>
+              <div className="text-xs text-violet-300">
+                {counts.warning + counts.critical} need attention · {counts.offline} offline
+              </div>
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {filtered.map((ws) => (
-          <div
+          <article
             key={ws.id}
             className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 hover:border-slate-700 transition"
           >
+            <button
+              type="button"
+              onClick={() => setSelectedWorkstation(ws)}
+              className="w-full text-left"
+              aria-label={`View health report for ${ws.seatCode}`}
+            >
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-sm font-semibold text-white">{ws.seatCode}</div>
@@ -167,6 +300,10 @@ export default function EnterpriseFleetView({
                 <span>{ws.ramPressurePct}%</span>
               </div>
             </div>
+            <div className="mt-3 text-xs font-medium text-cyan-300">
+              Open health scorecard →
+            </div>
+            </button>
 
             {(ws.status === 'warning' || ws.status === 'critical') && (
               <button
@@ -177,9 +314,11 @@ export default function EnterpriseFleetView({
                 1-Click AMC Repair
               </button>
             )}
-          </div>
+          </article>
         ))}
-      </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

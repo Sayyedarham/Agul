@@ -4,33 +4,51 @@ import type {
   RemediationCommand,
   RepairOrder,
   RoleDefinition,
+  RoleTask,
   ScanDiffItem,
+  UserRole,
 } from '../src/types/enterprise.ts';
 
 export const ROLES: RoleDefinition[] = [
   {
-    id: 'central_it_director',
-    label: 'Central IT Director',
-    scope: 'Apex University (All Campuses)',
+    id: 'admin',
+    label: 'Admin (School Owner)',
+    scope: 'All Campuses & Departments',
     canApproveAmc: true,
     canDispatchTech: true,
     canRunRemediation: true,
+    canCreateRoles: true,
+    canAssignTasks: true,
   },
   {
-    id: 'department_hod',
+    id: 'department',
     label: 'Department HOD',
     scope: 'Computer Science & Engineering',
     canApproveAmc: true,
     canDispatchTech: false,
     canRunRemediation: false,
+    canCreateRoles: false,
+    canAssignTasks: true,
   },
   {
-    id: 'lab_guardian',
+    id: 'lab',
     label: 'Lab Guardian',
     scope: 'Lab A (AI & Machine Learning)',
     canApproveAmc: false,
     canDispatchTech: false,
     canRunRemediation: true,
+    canCreateRoles: false,
+    canAssignTasks: false,
+  },
+  {
+    id: 'computer',
+    label: 'Computer Node',
+    scope: 'PC-012 (CSE-LABA-012)',
+    canApproveAmc: false,
+    canDispatchTech: false,
+    canRunRemediation: true,
+    canCreateRoles: false,
+    canAssignTasks: false,
   },
   {
     id: 'field_technician',
@@ -39,6 +57,8 @@ export const ROLES: RoleDefinition[] = [
     canApproveAmc: false,
     canDispatchTech: true,
     canRunRemediation: true,
+    canCreateRoles: false,
+    canAssignTasks: false,
   },
 ];
 
@@ -47,12 +67,21 @@ const workstations: LabWorkstation[] = Array.from({ length: 40 }, (_, i) => {
   const isWarning = i === 4 || i === 17 || i === 29;
   const isCritical = i === 11;
   const isOffline = i === 35;
+  const department = i < 20 ? 'Computer Science & Engineering' : 'Electronics & Communication';
+  const labName =
+    department === 'Computer Science & Engineering'
+      ? i < 12
+        ? 'Lab A (AI & Machine Learning)'
+        : 'Lab B (Systems & Networks)'
+      : i < 30
+        ? 'Lab C (Embedded Systems)'
+        : 'Lab D (VLSI & Communications)';
   return {
     id: `ws-${num}`,
     seatCode: `PC-${num}`,
     hostname: `CSE-LABA-${num}`,
-    labName: 'Lab A (AI & Machine Learning)',
-    department: 'Computer Science & Engineering',
+    labName,
+    department,
     campus: i < 20 ? 'North Campus' : 'South Campus',
     status: isOffline
       ? 'offline'
@@ -143,12 +172,140 @@ const scanDiffs: ScanDiffItem[] = [
   },
 ];
 
-export function getEnterpriseFleet() {
+export function getEnterpriseFleet(role?: UserRole, scopeId?: string) {
+  let filtered = workstations;
+  if (role === 'department' && scopeId) {
+    filtered = workstations.filter((w) => w.department === scopeId);
+  } else if (role === 'lab' && scopeId) {
+    filtered = workstations.filter((w) => w.labName === scopeId);
+  } else if (role === 'computer' && scopeId) {
+    filtered = workstations.filter((w) => w.id === scopeId || w.seatCode === scopeId);
+  }
+
   return {
     organization: 'Apex University',
     roles: ROLES,
-    workstations,
+    workstations: filtered,
   };
+}
+
+const roleTasks: RoleTask[] = [
+  {
+    id: 'TSK-101',
+    title: 'Inspect PC-012 thermal throttling',
+    description: 'Check fan bearing noise and re-apply thermal paste if > 85°C.',
+    assignedRole: 'lab',
+    assignedScopeId: 'Lab A (AI & Machine Learning)',
+    createdByRole: 'admin',
+    priority: 'high',
+    status: 'pending',
+    createdAt: new Date(Date.now() - 3600 * 1000 * 4).toISOString(),
+    updatedAt: new Date(Date.now() - 3600 * 1000 * 4).toISOString(),
+  },
+  {
+    id: 'TSK-102',
+    title: 'Approve Q4 AMC renewal for CSE Lab A',
+    description: 'Review 40-seat AMC coverage and sign off budget.',
+    assignedRole: 'department',
+    assignedScopeId: 'Computer Science & Engineering',
+    createdByRole: 'admin',
+    priority: 'medium',
+    status: 'in_progress',
+    createdAt: new Date(Date.now() - 3600 * 1000 * 8).toISOString(),
+    updatedAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString(),
+  },
+  {
+    id: 'TSK-103',
+    title: 'Run guided memory & disk health check',
+    description: 'Execute local diagnostics on PC-012 before next lab session.',
+    assignedRole: 'computer',
+    assignedScopeId: 'ws-012',
+    createdByRole: 'lab',
+    priority: 'high',
+    status: 'pending',
+    createdAt: new Date(Date.now() - 3600 * 1000 * 1).toISOString(),
+    updatedAt: new Date(Date.now() - 3600 * 1000 * 1).toISOString(),
+  },
+];
+
+export function listRoles(): RoleDefinition[] {
+  return ROLES;
+}
+
+export function createRole(input: {
+  id: string;
+  label: string;
+  scope?: string;
+  canApproveAmc?: boolean;
+  canDispatchTech?: boolean;
+  canRunRemediation?: boolean;
+}): RoleDefinition {
+  const normalizedId = input.id
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, '_');
+  const existing = ROLES.find((r) => r.id === normalizedId);
+  if (existing) return existing;
+
+  const newRole: RoleDefinition = {
+    id: normalizedId,
+    label: input.label.trim() || normalizedId,
+    scope: input.scope?.trim() || 'Custom Role Scope',
+    canApproveAmc: Boolean(input.canApproveAmc),
+    canDispatchTech: Boolean(input.canDispatchTech),
+    canRunRemediation: Boolean(input.canRunRemediation),
+    canCreateRoles: false,
+    canAssignTasks: false,
+  };
+  ROLES.push(newRole);
+  return newRole;
+}
+
+export function listTasksForRole(role?: UserRole, scopeId?: string): RoleTask[] {
+  if (!role || role === 'admin') {
+    return roleTasks;
+  }
+  return roleTasks.filter((t) => {
+    if (t.assignedRole !== role) return false;
+    if (t.assignedScopeId && scopeId && t.assignedScopeId !== scopeId) return false;
+    return true;
+  });
+}
+
+export function createRoleTask(input: {
+  title: string;
+  description?: string;
+  assignedRole: UserRole;
+  assignedScopeId?: string;
+  createdByRole: UserRole;
+  priority?: 'low' | 'medium' | 'high';
+}): RoleTask {
+  const now = new Date().toISOString();
+  const task: RoleTask = {
+    id: `TSK-${100 + roleTasks.length + 1}`,
+    title: input.title.trim(),
+    description: input.description?.trim() || '',
+    assignedRole: input.assignedRole,
+    assignedScopeId: input.assignedScopeId,
+    createdByRole: input.createdByRole,
+    priority: input.priority ?? 'medium',
+    status: 'pending',
+    createdAt: now,
+    updatedAt: now,
+  };
+  roleTasks.unshift(task);
+  return task;
+}
+
+export function updateRoleTaskStatus(
+  id: string,
+  status: RoleTask['status']
+): RoleTask | null {
+  const task = roleTasks.find((t) => t.id === id);
+  if (!task) return null;
+  task.status = status;
+  task.updatedAt = new Date().toISOString();
+  return task;
 }
 
 export function listRepairOrders(): RepairOrder[] {
