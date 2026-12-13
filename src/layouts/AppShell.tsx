@@ -155,7 +155,11 @@ export const AppShell: React.FC<AppShellProps> = ({
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#142338] text-slate-200 select-none">
       {/* Brand Header */}
-      <div className="flex h-16 items-center gap-3 border-b border-white/10 px-4">
+      <div
+        className={`flex h-16 items-center gap-3 border-b border-white/10 ${
+          collapsed ? 'justify-center px-2' : 'px-4'
+        }`}
+      >
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#0D9488] text-white font-bold text-base">
           A
         </div>
@@ -170,7 +174,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </div>
 
       {/* Role-Aware Navigation */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 nav-scroll">
+      <div className={`flex-1 overflow-y-auto py-4 space-y-5 nav-scroll ${collapsed ? 'px-1.5' : 'px-3'}`}>
         {groupedNav.map((group) => (
           <div key={group.name}>
             {!collapsed && (
@@ -190,11 +194,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                     type="button"
                     title={collapsed ? item.label : undefined}
                     onClick={() => handleNavClick(item.path)}
-                    className={`flex w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                    className={`flex w-full items-center gap-3 rounded-[8px] py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#263B53] text-white'
                         : 'text-slate-300 hover:bg-[#20344D] hover:text-white'
-                    } ${collapsed ? 'justify-center' : ''}`}
+                    } ${collapsed ? 'justify-center px-0' : 'px-2.5'}`}
                   >
                     <Icon className="h-[18px] w-[18px] shrink-0" />
                     {!collapsed && <span className="truncate">{item.label}</span>}
@@ -243,11 +247,11 @@ export const AppShell: React.FC<AppShellProps> = ({
     <div className="min-h-screen flex bg-[#F5F7FA] text-[#172033]">
       {/* Desktop Sidebar (Fixed Left) */}
       <aside
-        className={`hidden lg:block fixed inset-y-0 left-0 z-40 transition-all duration-200 ${
-          collapsed ? 'w-[76px]' : 'w-[250px]'
+        className={`hidden lg:block fixed inset-y-0 left-0 z-40 overflow-hidden transition-all duration-200 ${
+          collapsed ? 'w-[64px]' : 'w-[250px]'
         }`}
       >
-        <div className="h-screen">{sidebarContent}</div>
+        <div className="h-screen w-full overflow-hidden">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Sidebar Drawer */}
@@ -274,11 +278,11 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Main Column */}
       <div
         className={`flex-1 flex flex-col min-w-0 transition-all duration-200 ${
-          collapsed ? 'lg:pl-[76px]' : 'lg:pl-[250px]'
+          collapsed ? 'lg:pl-[64px]' : 'lg:pl-[250px]'
         }`}
       >
-        {/* Topbar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5EAF0] bg-white px-4 sm:px-6">
+        {/* Floating Topbar */}
+        <header className="sticky top-3 z-30 mx-4 sm:mx-6 mt-3 flex h-14 items-center justify-between gap-4 rounded-[12px] border border-[#E5EAF0] bg-white/95 backdrop-blur-sm shadow-sm px-4 sm:px-5">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -302,23 +306,30 @@ export const AppShell: React.FC<AppShellProps> = ({
             </button>
 
             {/* Breadcrumbs */}
-            <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 text-xs text-[#64748B] truncate">
-              {breadcrumbs.map((bc, idx) => (
-                <React.Fragment key={`${bc.label}-${idx}`}>
-                  {idx > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />}
-                  {bc.path && idx < breadcrumbs.length - 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(bc.path!)}
-                      className="hover:text-[#172033] font-medium cursor-pointer truncate"
-                    >
-                      {bc.label}
-                    </button>
-                  ) : (
-                    <span className="font-semibold text-[#172033] truncate">{bc.label}</span>
-                  )}
-                </React.Fragment>
-              ))}
+            <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1 text-xs text-[#64748B] truncate">
+              {breadcrumbs.map((bc, idx) => {
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <React.Fragment key={`${bc.label}-${idx}`}>
+                    {idx > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />}
+                    {bc.path ? (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(bc.path!)}
+                        className={`rounded-[6px] px-2 py-1 transition-colors cursor-pointer truncate ${
+                          isLast
+                            ? 'font-semibold text-[#172033] hover:bg-[#F5F7FA] hover:text-[#0D9488]'
+                            : 'font-medium text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#0D9488]'
+                        }`}
+                      >
+                        {bc.label}
+                      </button>
+                    ) : (
+                      <span className="px-2 py-1 font-semibold text-[#172033] truncate">{bc.label}</span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </nav>
           </div>
 

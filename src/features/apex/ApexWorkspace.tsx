@@ -340,14 +340,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       return (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-                My Workstation
-              </h1>
-              <p className="text-xs text-[#64748B]">
-                {myWs.hostname} • {myWs.campus} • {myWs.department} • {myWs.labName}
-              </p>
-            </div>
+            <p className="text-xs text-[#64748B]">
+              {myWs.hostname} • {myWs.campus} • {myWs.department} • {myWs.labName}
+            </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -380,14 +375,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       return (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-                Workstations
-              </h1>
-              <p className="text-xs text-[#64748B]">
-                Click any workstation to open Endpoint 360.
-              </p>
-            </div>
+            <p className="text-xs text-[#64748B]">
+              Click any workstation to open Endpoint 360.
+            </p>
             {user.role === 'admin' && (
               <div className="flex items-center gap-2">
                 {(['all', 'North Campus', 'South Campus'] as const).map((c) => (
@@ -471,10 +461,7 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       const meta = repairMeta[segment] ?? repairMeta.repairs;
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">{meta.title}</h1>
-            <p className="text-xs text-[#64748B]">{meta.desc}</p>
-          </div>
+          <p className="text-xs text-[#64748B]">{meta.desc}</p>
           <AmcRepairView onToast={onNotify} />
         </div>
       );
@@ -499,10 +486,7 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       const meta = maintMeta[segment] ?? maintMeta.maintenance;
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">{meta.title}</h1>
-            <p className="text-xs text-[#64748B]">{meta.desc}</p>
-          </div>
+          <p className="text-xs text-[#64748B]">{meta.desc}</p>
           <MaintenanceView onToast={onNotify} />
         </div>
       );
@@ -524,14 +508,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
 
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033] capitalize">
-              {segment.replace('-', ' ')}
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Scoped organizational breakdown for {user.scopeLabel}.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Scoped organizational breakdown for {user.scopeLabel}.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {groups.map(([name, list]) => {
               const crit = list.filter((w) => w.status === 'critical').length;
@@ -578,14 +557,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
     if (segment === 'security' || segment === 'security-incidents') {
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              {segment === 'security-incidents' ? 'Security Incidents' : 'Security Center'}
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Endpoint protection, compliance posture, and security events for {user.scopeLabel}.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Endpoint protection, compliance posture, and security events for {user.scopeLabel}.
+          </p>
           <KPIGrid columns={4}>
             <KPICard title="Protected Endpoints" value={stats.total} tone="success" icon={<ShieldCheck className="h-4 w-4" />} />
             <KPICard title="Defender Active" value={`${stats.total}/${stats.total}`} tone="teal" />
@@ -610,14 +584,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
     ) {
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              AI Diagnostics & Intelligence
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Distinguishes observed telemetry facts from probable hardware/OS explanations.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Distinguishes observed telemetry facts from probable hardware/OS explanations.
+          </p>
           {aiSummary ? (
             <div className="rounded-[12px] border border-[#E5EAF0] bg-white p-6 space-y-4">
               <div className="flex items-center justify-between">
@@ -678,14 +647,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
 
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Alerts & Event Timeline
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Prioritized incidents and telemetry anomalies for {user.scopeLabel}.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Prioritized incidents and telemetry anomalies for {user.scopeLabel}.
+          </p>
           {alertItems.length === 0 ? (
             <EmptyState
               title="No Active Alerts"
@@ -729,14 +693,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       ];
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Reports & Analytics
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Generate scoped operational reports for {user.scopeLabel}.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Generate scoped operational reports for {user.scopeLabel}.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {reportDefs.map((r) => (
               <div key={r.id} className="rounded-[12px] border border-[#E5EAF0] bg-white p-5 flex flex-col justify-between gap-4">
@@ -770,14 +729,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       ];
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Troubleshooting Knowledge Base
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Verified hardware and OS repair procedures.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Verified hardware and OS repair procedures.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {kbItems.map((k) => (
               <div key={k.cat} className="rounded-[12px] border border-[#E5EAF0] bg-white p-5 space-y-2">
@@ -797,14 +751,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
     if (segment === 'audit-logs') {
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Audit Logs
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Administrative and security audit trail for {user.scopeLabel}.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Administrative and security audit trail for {user.scopeLabel}.
+          </p>
           <EmptyState
             title="Audit Log Stream Unavailable"
             description="Backend audit-log persistence endpoint is not yet connected. No fabricated audit records are displayed."
@@ -817,14 +766,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
     if (segment === 'users') {
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              User & Access Management
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Role-scoped directory and permissions for Apex University.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Role-scoped directory and permissions for Apex University.
+          </p>
           <div className="rounded-[12px] border border-[#E5EAF0] bg-white p-5 space-y-3">
             <div className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
               Active Authenticated Session
@@ -855,14 +799,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       const campuses = Array.from(new Set(workstations.map((w) => w.campus)));
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Organization Structure
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Apex University → Campuses → Departments → Labs → Workstations.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Apex University → Campuses → Departments → Labs → Workstations.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {campuses.map((campus) => {
               const campusWs = workstations.filter((w) => w.campus === campus);
@@ -890,14 +829,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       const activeJobs = repairs.filter((r) => r.status !== 'completed');
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Technician Management
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Active repair assignments and workload across Apex University.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Active repair assignments and workload across Apex University.
+          </p>
           <KPIGrid columns={3}>
             <KPICard title="Active Repair Jobs" value={activeJobs.length} tone="blue" />
             <KPICard title="Awaiting Retest" value={repairs.filter((r) => r.status === 'retesting').length} tone="warning" />
@@ -913,14 +847,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
       const completed = repairs.filter((r) => r.status === 'completed');
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Repair History
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Completed repair jobs and post-repair thermal verification records.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Completed repair jobs and post-repair thermal verification records.
+          </p>
           {completed.length === 0 ? (
             <EmptyState
               title="No Completed Repairs Yet"
@@ -984,14 +913,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
 
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              Performance & Computer Relationship Intelligence
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              CRM-style endpoint telemetry signals, resource pressure, and maintenance outreach for {user.scopeLabel}.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            CRM-style endpoint telemetry signals, resource pressure, and maintenance outreach for {user.scopeLabel}.
+          </p>
 
           <KPIGrid columns={4}>
             <KPICard title="Monitored Endpoints" value={filteredWorkstations.length} tone="default" icon={<Monitor className="h-4 w-4" />} />
@@ -1171,14 +1095,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
     if (segment === 'health' || segment === 'fleet-health') {
       return (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033] capitalize">
-              {segment.replace('-', ' ')}
-            </h1>
-            <p className="text-xs text-[#64748B]">
-              Health distribution and endpoints requiring attention.
-            </p>
-          </div>
+          <p className="text-xs text-[#64748B]">
+            Health distribution and endpoints requiring attention.
+          </p>
           <KPIGrid columns={4}>
             <KPICard title="Healthy" value={stats.healthy} tone="success" />
             <KPICard title="Warning" value={stats.warning} tone="warning" />
@@ -1238,14 +1157,9 @@ export const ApexWorkspace: React.FC<ApexWorkspaceProps> = ({
     return (
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-[#172033]">
-              {roleTitle}
-            </h1>
-            <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#64748B]">
               Apex University • {user.scopeLabel} • {stats.total} workstations monitored
             </p>
-          </div>
           {user.role === 'admin' && (
             <div className="flex items-center gap-2">
               {(['all', 'North Campus', 'South Campus'] as const).map((c) => (

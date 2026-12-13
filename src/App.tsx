@@ -468,8 +468,8 @@ function AppContent() {
     const activeItem = navItems.find((n) => n.path === apexPath);
     const breadcrumbs = [
       { label: 'Apex University', path: ROLE_DEFAULT_PATH[user.role] },
-      { label: user.roleLabel },
-      ...(activeItem ? [{ label: activeItem.label }] : []),
+      { label: user.roleLabel, path: ROLE_DEFAULT_PATH[user.role] },
+      ...(activeItem ? [{ label: activeItem.label, path: activeItem.path }] : []),
     ];
     return (
       <AppShell
