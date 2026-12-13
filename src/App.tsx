@@ -12,6 +12,9 @@ import {
   EyeOff,
   UserCheck,
   CheckCircle,
+  Building2,
+  Wrench,
+  Activity,
 } from 'lucide-react';
 import './index.css';
 import { supabase } from './lib/supabase.ts';
@@ -22,15 +25,87 @@ import type {
   FamilyDevice,
   ParentalPolicy,
 } from './types/family.ts';
+import type { LabWorkstation } from './types/enterprise.ts';
 import Dashboard from './components/Dashboard.tsx';
 import DeviceDetail from './components/DeviceDetail.tsx';
 import AlertFeed from './components/AlertFeed.tsx';
 import EnrollModal from './components/EnrollModal.tsx';
+import EnterpriseFleetView from './components/EnterpriseFleetView.tsx';
+import AmcRepairView from './components/AmcRepairView.tsx';
+import MaintenanceView from './components/MaintenanceView.tsx';
+import { AuthProvider, useAuth } from './context/AuthContext.tsx';
+import { LoginView } from './components/LoginView.tsx';
+import { AppShell } from './layouts/AppShell.tsx';
+import { ApexWorkspace } from './features/apex/ApexWorkspace.tsx';
+import {
+  getNavForRole,
+  isPathAuthorizedForRole,
+  ROLE_DEFAULT_PATH,
+} from './navigation/navigationConfig.ts';
 
-type NavPage = 'dashboard' | 'device' | 'alerts' | 'enrollment' | 'privacy';
+type NavPage =
+  | 'dashboard'
+  | 'device'
+  | 'alerts'
+  | 'enrollment'
+  | 'privacy'
+  | 'fleet'
+  | 'repairs'
+  | 'maintenance';
 
 export default function App() {
-  const [page, setPage] = useState<NavPage>('dashboard');
+  return (
+    <AuthProvider>
+      <AuthGate />
+    </AuthProvider>
+  );
+}
+
+function AuthGate() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center text-sm">
+        Restoring session...
+      </div>
+    );
+  }
+  if (!user) {
+    return <LoginView />;
+  }
+  return <AppContent />;
+}
+
+function AppContent() {
+  const { user, token, logout } = useAuth();
+  const enterpriseUser = user?.role === 'admin'
+    || user?.role === 'department'
+    || user?.role === 'lab'
+    || user?.role === 'computer'
+    || user?.role === 'field_technician';
+
+  const [apexPath, setApexPath] = useState<string>(() => {
+    const p = window.location.pathname;
+    if (user?.role && isPathAuthorizedForRole(p, user.role)) return p;
+    return ROLE_DEFAULT_PATH[user?.role ?? 'admin'] ?? '/it/overview';
+  });
+
+  useEffect(() => {
+    if (!enterpriseUser || !user?.role) return;
+    if (!isPathAuthorizedForRole(apexPath, user.role)) {
+      const def = ROLE_DEFAULT_PATH[user.role] ?? '/it/overview';
+      setApexPath(def);
+      window.history.replaceState(null, '', def);
+    }
+  }, [enterpriseUser, user?.role, apexPath]);
+
+  const navigateApex = (path: string) => {
+    if (user?.role && !isPathAuthorizedForRole(path, user.role)) return;
+    setApexPath(path);
+    window.history.pushState(null, '', path);
+  };
+
+  const [page, setPage] = useState<NavPage>(enterpriseUser ? 'fleet' : 'dashboard');
   const [session, setSession] = useState<any>(null);
   const [devices, setDevices] = useState<FamilyDevice[]>([]);
   const [alerts, setAlerts] = useState<DeviceAlert[]>([]);
@@ -388,6 +463,40 @@ export default function App() {
     ? policies[selectedDevice.id] ?? null
     : null;
 
+  if (enterpriseUser && user) {
+    const navItems = getNavForRole(user.role);
+    const activeItem = navItems.find((n) => n.path === apexPath);
+    const breadcrumbs = [
+      { label: 'Apex University', path: ROLE_DEFAULT_PATH[user.role] },
+      { label: user.roleLabel },
+      ...(activeItem ? [{ label: activeItem.label }] : []),
+    ];
+    return (
+      <AppShell
+        user={user}
+        organizationName="Apex University"
+        navItems={navItems}
+        currentPath={apexPath}
+        onNavigate={navigateApex}
+        onLogout={logout}
+        breadcrumbs={breadcrumbs}
+        globalSearchQuery={searchQuery}
+        onGlobalSearchChange={setSearchQuery}
+        notice={notice}
+        onDismissNotice={() => setNotice(null)}
+      >
+        <ApexWorkspace
+          user={user}
+          token={token}
+          currentPath={apexPath}
+          onNavigate={navigateApex}
+          globalSearchQuery={searchQuery}
+          onNotify={showToast}
+        />
+      </AppShell>
+    );
+  }
+
   return (
     <div className="shell">
       {/* Sidebar Rail */}
@@ -397,20 +506,28 @@ export default function App() {
           <span>FamilyGuard</span>
         </div>
         <div className="tenant">
-          {cloud ? 'SUPABASE CLOUD' : 'SIMULATED FLEET'}
-          <b>{cloud ? 'Authenticated Parent' : '4 Windows Laptops Managed'}</b>
+          {enterpriseUser ? 'AGUL CAMPUS PORTAL' : cloud ? 'SUPABASE CLOUD' : 'SIMULATED FLEET'}
+          <b>
+            {enterpriseUser
+              ? `${user?.roleLabel ?? 'Role User'} · ${user?.scopeLabel ?? 'Scoped Access'}`
+              : cloud
+              ? 'Authenticated Parent'
+              : '4 Windows Laptops Managed'}
+          </b>
         </div>
 
         <nav>
-          <button
-            className={page === 'dashboard' ? 'active' : ''}
-            onClick={() => setPage('dashboard')}
-          >
-            <LayoutDashboard size={17} />
-            Dashboard
-          </button>
+          {!enterpriseUser && (
+            <button
+              className={page === 'dashboard' ? 'active' : ''}
+              onClick={() => setPage('dashboard')}
+            >
+              <LayoutDashboard size={17} />
+              Dashboard
+            </button>
+          )}
 
-          {selectedDevice && (
+          {!enterpriseUser && selectedDevice && (
             <button
               className={page === 'device' ? 'active' : ''}
               onClick={() => setPage('device')}
@@ -420,29 +537,57 @@ export default function App() {
             </button>
           )}
 
+          {!enterpriseUser && (
+            <>
+              <button
+                className={page === 'alerts' ? 'active' : ''}
+                onClick={() => setPage('alerts')}
+              >
+                <BellRing size={17} />
+                Alerts
+                {unresolvedAlertCount > 0 && <em>{unresolvedAlertCount}</em>}
+              </button>
+
+              <button
+                className={page === 'enrollment' ? 'active' : ''}
+                onClick={() => setPage('enrollment')}
+              >
+                <QrCode size={17} />
+                Enroll Device
+              </button>
+
+              <button
+                className={page === 'privacy' ? 'active' : ''}
+                onClick={() => setPage('privacy')}
+              >
+                <ShieldCheck size={17} />
+                Privacy & Trust
+              </button>
+            </>
+          )}
+
           <button
-            className={page === 'alerts' ? 'active' : ''}
-            onClick={() => setPage('alerts')}
+            className={page === 'fleet' ? 'active' : ''}
+            onClick={() => setPage('fleet')}
           >
-            <BellRing size={17} />
-            Alerts
-            {unresolvedAlertCount > 0 && <em>{unresolvedAlertCount}</em>}
+            <Building2 size={17} />
+            Enterprise Fleet
           </button>
 
           <button
-            className={page === 'enrollment' ? 'active' : ''}
-            onClick={() => setPage('enrollment')}
+            className={page === 'repairs' ? 'active' : ''}
+            onClick={() => setPage('repairs')}
           >
-            <QrCode size={17} />
-            Enroll Device
+            <Wrench size={17} />
+            AMC & Repairs
           </button>
 
           <button
-            className={page === 'privacy' ? 'active' : ''}
-            onClick={() => setPage('privacy')}
+            className={page === 'maintenance' ? 'active' : ''}
+            onClick={() => setPage('maintenance')}
           >
-            <ShieldCheck size={17} />
-            Privacy & Trust
+            <Activity size={17} />
+            Maintenance & Tests
           </button>
         </nav>
 
@@ -465,6 +610,9 @@ export default function App() {
               {page === 'alerts' && 'Actionable Health & Policy Alerts'}
               {page === 'enrollment' && 'Device Registration & Enrollment'}
               {page === 'privacy' && 'Consent & Privacy Architecture'}
+              {page === 'fleet' && 'Enterprise & University Fleet'}
+              {page === 'repairs' && 'AMC Quotation & Repair Dispatch'}
+              {page === 'maintenance' && 'Maintenance & Guided Diagnostics'}
             </h1>
           </div>
 
@@ -480,22 +628,28 @@ export default function App() {
               </label>
             )}
 
-            <button
-              className="primary"
-              onClick={() => {
-                handleGenerateCode();
-                setShowEnrollModal(true);
-              }}
-            >
-              <PlusCircle size={15} />
-              Enroll Laptop
-            </button>
-
-            {cloud && (
-              <button className="quiet" onClick={() => supabase?.auth.signOut()}>
-                Sign Out
+            {!enterpriseUser && (
+              <button
+                className="primary"
+                onClick={() => {
+                  handleGenerateCode();
+                  setShowEnrollModal(true);
+                }}
+              >
+                <PlusCircle size={15} />
+                Enroll Laptop
               </button>
             )}
+
+            <button
+              className="quiet"
+              onClick={async () => {
+                await logout();
+                if (cloud) await supabase?.auth.signOut();
+              }}
+            >
+              Sign Out
+            </button>
           </div>
         </header>
 
@@ -686,6 +840,34 @@ export default function App() {
         )}
 
         {/* Privacy & Trust page */}
+        {page === 'fleet' && (
+          <EnterpriseFleetView
+            onBookRepair={async (ws: LabWorkstation) => {
+              const res = await fetch('/api/enterprise/repairs', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
+                body: JSON.stringify({
+                  deviceId: ws.id,
+                  deviceName: `${ws.seatCode} (${ws.hostname})`,
+                  faultSummary: `Thermal ${ws.thermalC}°C / CPU ${ws.cpuLoadPct}%`,
+                  amcCovered: ws.amcActive,
+                }),
+              });
+              if (res.ok) {
+                showToast(`AMC repair order created for ${ws.seatCode}.`);
+                setPage('repairs');
+              }
+            }}
+          />
+        )}
+
+        {page === 'repairs' && <AmcRepairView onToast={showToast} />}
+
+        {page === 'maintenance' && <MaintenanceView onToast={showToast} />}
+
         {page === 'privacy' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div className="panel">
