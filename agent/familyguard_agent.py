@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""FamilyGuard endpoint agent for Windows.
+"""HexaCore endpoint agent for Windows.
 
 Python 3.9+, standard library only. Collects non-invasive health telemetry
-(via PowerShell/CIM, mirroring agent/windows/FamilyGuardAgent.ps1) and pushes
-it to the FamilyGuard Supabase backend every few minutes.
+(via PowerShell/CIM, mirroring agent/windows/HexaCoreAgent.ps1) and pushes
+it to the HexaCore Supabase backend every few minutes.
 
 Commands:
   enroll         Exchange an enrollment code for a device token (once).
@@ -11,7 +11,7 @@ Commands:
   install-task   Register a Scheduled Task that runs `once` every 5 minutes.
   uninstall      Remove the Scheduled Task (and optionally the config).
 
-Configuration is stored at C:\\ProgramData\\FamilyGuard\\config.json and the
+Configuration is stored at C:\\ProgramData\\HexaCore\\config.json and the
 device token is never printed or logged.
 """
 
@@ -27,13 +27,13 @@ import urllib.error
 import urllib.request
 
 AGENT_VERSION = "1.0.0"
-AGENT_NAME = "familyguard_agent.py"
+AGENT_NAME = "hexacore_agent.py"
 
-CONFIG_DIR = r"C:\ProgramData\FamilyGuard"
+CONFIG_DIR = r"C:\ProgramData\HexaCore"
 CONFIG_PATH = os.path.join(CONFIG_DIR, "config.json")
 LOG_PATH = os.path.join(CONFIG_DIR, "agent.log")
 
-TASK_NAME = "FamilyGuardAgent"
+TASK_NAME = "HexaCoreAgent"
 DEFAULT_INTERVAL_SECONDS = 300
 
 
@@ -47,7 +47,7 @@ def log(msg: str) -> None:
         if not os.path.isdir(CONFIG_DIR):
             os.makedirs(CONFIG_DIR, exist_ok=True)
     except OSError:
-        log_path = os.path.join(tempfile.gettempdir(), "familyguard_agent.log")
+        log_path = os.path.join(tempfile.gettempdir(), "hexacore_agent.log")
     try:
         with open(log_path, "a", encoding="utf-8") as fh:
             fh.write(line + "\n")
@@ -499,7 +499,7 @@ def cmd_uninstall(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog=AGENT_NAME, description="FamilyGuard Windows endpoint agent")
+    parser = argparse.ArgumentParser(prog=AGENT_NAME, description="HexaCore Windows endpoint agent")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_enroll = sub.add_parser("enroll", help="exchange an enrollment code for a device token")
@@ -517,7 +517,7 @@ def main() -> None:
 
     p_rm = sub.add_parser("uninstall", help="remove the scheduled task")
     p_rm.add_argument("--remove-config", action="store_true",
-                      help="also delete C:\\ProgramData\\FamilyGuard\\config.json")
+                      help="also delete C:\\ProgramData\\HexaCore\\config.json")
     p_rm.set_defaults(func=cmd_uninstall)
 
     args = parser.parse_args()

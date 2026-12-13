@@ -142,7 +142,7 @@ export default function EnrollModal({ codes, onGenerate, onClose }: Props) {
           <Info size={16} style={{ color: '#0369a1', flexShrink: 0, marginTop: 1 }} />
           <div style={{ fontSize: 12, color: '#0c4a6e', lineHeight: 1.6 }}>
             <strong>How to enroll:</strong><br />
-            1. Install the <strong>FamilyGuard Agent</strong> on the Windows device.<br />
+            1. Install the <strong>HexaCore Agent</strong> on the Windows device.<br />
             2. Launch the agent setup and enter the 8-character code below when prompted.<br />
             3. The child will see a notification that this device is being managed.
           </div>
@@ -154,7 +154,7 @@ export default function EnrollModal({ codes, onGenerate, onClose }: Props) {
           padding: '10px 14px', marginBottom: 24, fontSize: 12, color: '#78350f',
         }}>
           🔔 <strong>Transparency notice:</strong> The child will receive a visible notification
-          informing them that FamilyGuard is monitoring this device. This cannot be hidden.
+          informing them that HexaCore is monitoring this device. This cannot be hidden.
         </div>
 
         {/* Active codes */}

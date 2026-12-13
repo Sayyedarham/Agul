@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Installs the FamilyGuard Windows Agent as a continuous background Scheduled Task.
+    Installs the HexaCore Windows Agent as a continuous background Scheduled Task.
 .DESCRIPTION
-    Requires Administrator privileges. Enrolls this PC with the FamilyGuard Server,
-    saves the secure device configuration to C:\ProgramData\FamilyGuard, and creates
+    Requires Administrator privileges. Enrolls this PC with the HexaCore Server,
+    saves the secure device configuration to C:\ProgramData\HexaCore, and creates
     a Windows Scheduled Task that launches silently in the background at boot and logon.
 #>
 
@@ -30,13 +30,13 @@ if (-not $isAdmin) {
 }
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "   FamilyGuard Windows Agent - Background Setup Installer   " -ForegroundColor Cyan
+Write-Host "   HexaCore Windows Agent - Background Setup Installer   " -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
 # Prompt interactively if not passed via parameters
 if (-not $ServerUrl) {
-    $ServerUrl = Read-Host "Enter FamilyGuard Server URL (e.g. http://192.168.1.50:3000)"
+    $ServerUrl = Read-Host "Enter HexaCore Server URL (e.g. http://192.168.1.50:3000)"
 }
 $ServerUrl = $ServerUrl.TrimEnd('/')
 
@@ -50,7 +50,7 @@ if (-not $Nickname) {
     $Nickname = if ($inputNick) { $inputNick } else { $defaultNick }
 }
 
-$InstallDir = "$env:ProgramData\FamilyGuard"
+$InstallDir = "$env:ProgramData\HexaCore"
 if (-not (Test-Path $InstallDir)) {
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
 }
@@ -94,28 +94,28 @@ $configPath = "$InstallDir\config.json"
 $configObj | ConvertTo-Json -Depth 4 | Set-Content -Path $configPath -Force
 
 # Copy daemon script
-$sourceScript = Join-Path $PSScriptRoot "FamilyGuardAgent.ps1"
+$sourceScript = Join-Path $PSScriptRoot "HexaCoreAgent.ps1"
 if (-not (Test-Path $sourceScript)) {
-    Write-Error "Could not find FamilyGuardAgent.ps1 in installer directory."
+    Write-Error "Could not find HexaCoreAgent.ps1 in installer directory."
     exit 1
 }
-Copy-Item -Path $sourceScript -Destination "$InstallDir\FamilyGuardAgent.ps1" -Force
+Copy-Item -Path $sourceScript -Destination "$InstallDir\HexaCoreAgent.ps1" -Force
 
 # Register Windows Scheduled Task
-$TaskName = "FamilyGuardAgent"
+$TaskName = "HexaCoreAgent"
 Write-Host "Registering Windows Scheduled Task: $TaskName..." -ForegroundColor Yellow
 
 # Unregister previous instance if exists
 Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
 
-$Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$InstallDir\FamilyGuardAgent.ps1`""
+$Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$InstallDir\HexaCoreAgent.ps1`""
 $TriggerBoot = New-ScheduledTaskTrigger -AtStartup
 $TriggerLogon = New-ScheduledTaskTrigger -AtLogOn
 
 $Principal = New-ScheduledTaskPrincipal -UserId "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
 $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit 0
 
-Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger @($TriggerBoot, $TriggerLogon) -Principal $Principal -Settings $Settings -Description "FamilyGuard Endpoint Health Reporter and Parental Control Daemon" | Out-Null
+Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger @($TriggerBoot, $TriggerLogon) -Principal $Principal -Settings $Settings -Description "HexaCore Endpoint Health Reporter and Parental Control Daemon" | Out-Null
 
 # Start the task now
 Write-Host "Starting background task..." -ForegroundColor Yellow
@@ -125,7 +125,7 @@ Start-Sleep -Seconds 2
 $taskStatus = Get-ScheduledTask -TaskName $TaskName
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "   FamilyGuard Agent Successfully Installed and Running!    " -ForegroundColor Green
+Write-Host "   HexaCore Agent Successfully Installed and Running!    " -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Green
 Write-Host "Status        : $($taskStatus.State)"
 Write-Host "Install Path  : $InstallDir"

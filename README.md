@@ -1,8 +1,8 @@
-# FamilyGuard — Windows Family Device-Health & Parental-Control Platform
+# HexaCore — Windows Family Device-Health & Parental-Control Platform
 
-FamilyGuard is a consent-first, privacy-respecting Windows device-health and parental-control platform. It allows parents to register Windows laptops, view real-time endpoint health in an intuitive dashboard, receive actionable human-language alerts, and manage transparent parental-control policies.
+HexaCore is a consent-first, privacy-respecting Windows device-health and parental-control platform. It allows parents to register Windows laptops, view real-time endpoint health in an intuitive dashboard, receive actionable human-language alerts, and manage transparent parental-control policies.
 
-FamilyGuard is explicitly architected to **prevent covert monitoring or surveillance**. It operates as a visible Windows service with clear child notice, collects only essential hardware and operational health telemetry, and enforces transparent boundaries.
+HexaCore is explicitly architected to **prevent covert monitoring or surveillance**. It operates as a visible Windows service with clear child notice, collects only essential hardware and operational health telemetry, and enforces transparent boundaries.
 
 ---
 
@@ -49,18 +49,18 @@ FamilyGuard is explicitly architected to **prevent covert monitoring or surveill
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│               FamilyGuard Web Dashboard                │
+│               HexaCore Web Dashboard                │
 │    (React 19 · Vite 8 · Tailwind CSS · Lucide Icons)   │
 └───────────────────────────▲────────────────────────────┘
                             │ REST APIs & Server-Sent Events (SSE)
 ┌───────────────────────────▼────────────────────────────┐
-│              FamilyGuard Backend Service               │
+│              HexaCore Backend Service               │
 │     (Express · TypeScript · Alert Engine · SSE Stream) │
 └─────────────▲────────────────────────────▲─────────────┘
               │ Bearer Auth & TLS          │ Optional Cloud Sync
 ┌─────────────▼──────────────┐ ┌───────────▼─────────────┐
 │    Windows Native Agent    │ │   Supabase Cloud / RLS  │
-│  (FamilyGuardAgent.exe)    │ │ (Parent Auth & Database)│
+│  (HexaCoreAgent.exe)    │ │ (Parent Auth & Database)│
 │  · WMI / CIM Collectors    │ └─────────────────────────┘
 │  · Event Log & Power APIs  │
 │  · Local Policy Cache      │
@@ -77,9 +77,9 @@ FamilyGuard is explicitly architected to **prevent covert monitoring or surveill
 
 ## 3. Consent & Privacy Architecture
 
-FamilyGuard is strictly engineered as a **family care and maintenance platform**, not a covert surveillance tool.
+HexaCore is strictly engineered as a **family care and maintenance platform**, not a covert surveillance tool.
 
-### What FamilyGuard Collects
+### What HexaCore Collects
 - Battery wear, charge levels, and power state
 - Storage capacity, disk usage, and BitLocker encryption status
 - System RAM utilization and memory pressure
@@ -89,7 +89,7 @@ FamilyGuard is strictly engineered as a **family care and maintenance platform**
 - System stability indicators (crash events, BSOD frequency, service failures)
 - USB / Bluetooth peripheral connection notifications
 
-### What FamilyGuard NEVER Collects
+### What HexaCore NEVER Collects
 - ❌ **No Keystrokes or Passwords**: No keylogging or input interception.
 - ❌ **No Camera or Microphone**: No audio or video capture capabilities.
 - ❌ **No Screen Capture**: No remote screen viewing, recording, or live desktop streaming.
@@ -98,8 +98,8 @@ FamilyGuard is strictly engineered as a **family care and maintenance platform**
 - ❌ **No Covert GPS Tracking**: No covert location snooping.
 
 ### Transparency & Child Notice
-1. **Visible Service**: The Windows agent installs as `FamilyGuardAgent.exe` and is visibly listed in Windows Services (`services.msc`) and Task Manager.
-2. **Managed Device Indicator**: Upon enrollment, Windows displays a persistent system notification: *"This device is enrolled in FamilyGuard. System health and schedule policies are active."*
+1. **Visible Service**: The Windows agent installs as `HexaCoreAgent.exe` and is visibly listed in Windows Services (`services.msc`) and Task Manager.
+2. **Managed Device Indicator**: Upon enrollment, Windows displays a persistent system notification: *"This device is enrolled in HexaCore. System health and schedule policies are active."*
 3. **Instant Unenrollment**: Parents can revoke registration at any time, immediately purging all telemetry and restoring default local Windows settings.
 
 ---
@@ -159,7 +159,7 @@ Parental controls use transparent Windows APIs:
 ### Application Restrictions
 - Blocks specific process executables (e.g. `discord.exe`, `steam.exe`).
 - Enforced transparently via Windows Software Restriction Policies / AppLocker.
-- Child receives a standard Windows message: *"This app has been restricted by FamilyGuard policy."*
+- Child receives a standard Windows message: *"This app has been restricted by HexaCore policy."*
 
 ### Policy State Transitions
 - `apply`: Parent saves changes in dashboard $\rightarrow$ Policy marked `pending`.

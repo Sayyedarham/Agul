@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Uninstalls the FamilyGuard Windows Agent background service and cleans up.
+    Uninstalls the HexaCore Windows Agent background service and cleans up.
 .DESCRIPTION
-    Requires Administrator privileges. Stops and unregisters the FamilyGuardAgent
-    Scheduled Task, and removes C:\ProgramData\FamilyGuard.
+    Requires Administrator privileges. Stops and unregisters the HexaCoreAgent
+    Scheduled Task, and removes C:\ProgramData\HexaCore.
 #>
 
 [CmdletBinding()]
@@ -16,15 +16,15 @@ if (-not $isAdmin) {
     exit
 }
 
-$TaskName = "FamilyGuardAgent"
-$InstallDir = "$env:ProgramData\FamilyGuard"
+$TaskName = "HexaCoreAgent"
+$InstallDir = "$env:ProgramData\HexaCore"
 
 Write-Host "Stopping and removing $TaskName..." -ForegroundColor Yellow
 Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
 Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
 
 # Terminate any running agent powershell process
-Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*FamilyGuardAgent.ps1*" } | ForEach-Object {
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*HexaCoreAgent.ps1*" } | ForEach-Object {
     Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
 }
 
@@ -33,5 +33,5 @@ if (Test-Path $InstallDir) {
     Remove-Item -Path $InstallDir -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-Write-Host "FamilyGuard Agent has been completely uninstalled." -ForegroundColor Green
+Write-Host "HexaCore Agent has been completely uninstalled." -ForegroundColor Green
 

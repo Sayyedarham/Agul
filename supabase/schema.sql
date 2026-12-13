@@ -124,7 +124,7 @@ alter publication supabase_realtime add table devices, incidents;
 
 
 -- ============================================================================
--- FamilyGuard Platform Extensions (Windows Family Device Health & Parental Controls)
+-- HexaCore Platform Extensions (Windows Family Device Health & Parental Controls)
 -- ============================================================================
 
 create table if not exists family_accounts (

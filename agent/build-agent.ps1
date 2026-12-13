@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds a standalone zero-click FamilyGuard installer for a child's PC.
+    Builds a standalone zero-click HexaCore installer for a child's PC.
 .DESCRIPTION
     Injects the server URL and one-time enrollment code into the binary at compile time.
     When the child double-clicks the resulting .exe, it auto-enrolls, starts the service,
@@ -19,14 +19,14 @@ param(
     [string]$Nickname = "",
 
     [Parameter(Mandatory=$false)]
-    [string]$Output = "FamilyGuardSetup.exe"
+    [string]$Output = "HexaCoreSetup.exe"
 )
 
 $AgentDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 Push-Location $AgentDir
 
-Write-Host "Building FamilyGuard Agent..." -ForegroundColor Cyan
+Write-Host "Building HexaCore Agent..." -ForegroundColor Cyan
 Write-Host "  Server:   $Server"
 Write-Host "  Code:     $Code"
 Write-Host "  Nickname: $(if ($Nickname) { $Nickname } else { '(auto-detect hostname)' })"

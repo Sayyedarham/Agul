@@ -3,7 +3,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "familyguard"
+project_id = "hexacore"
 
 [api]
 enabled = true
@@ -404,7 +404,7 @@ port = 54327
 backend = "postgres"
 
 [functions]
-# FamilyGuard agent endpoints take device bearer tokens, not user JWTs.
+# HexaCore agent endpoints take device bearer tokens, not user JWTs.
 [functions.enroll]
 verify_jwt = false
 

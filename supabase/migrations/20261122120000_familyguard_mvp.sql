@@ -1,4 +1,4 @@
--- FamilyGuard MVP: Supabase-hosted family device health platform.
+-- HexaCore MVP: Supabase-hosted family device health platform.
 -- Additive over supabase/schema.sql (which may or may not have been run),
 -- so every statement is idempotent and fresh local DBs work out of the box.
 
@@ -370,9 +370,9 @@ begin
     raise notice 'pg_cron unavailable, skipping snapshot cleanup job: %', sqlerrm;
   end;
   if exists (select 1 from pg_extension where extname = 'pg_cron')
-     and not exists (select 1 from cron.job where jobname = 'familyguard-snapshot-cleanup') then
+     and not exists (select 1 from cron.job where jobname = 'hexacore-snapshot-cleanup') then
     perform cron.schedule(
-      'familyguard-snapshot-cleanup',
+      'hexacore-snapshot-cleanup',
       '0 3 * * *',
       $cmd$delete from health_snapshots where collected_at < now() - interval '30 days'$cmd$
     );

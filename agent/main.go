@@ -38,8 +38,8 @@ type CheckinResponse struct {
 }
 
 const (
-	installDirName      = "FamilyGuard"
-	taskName            = "FamilyGuardAgent"
+	installDirName      = "HexaCore"
+	taskName            = "HexaCoreAgent"
 	defaultSyncInterval = 300 // 5 minutes (300 seconds)
 )
 
@@ -116,7 +116,7 @@ func resolveServerUrl(flagVal string) string {
 	if flagVal != "" {
 		return strings.TrimRight(flagVal, "/")
 	}
-	if envVal := os.Getenv("FAMILYGUARD_SERVER_URL"); envVal != "" {
+	if envVal := os.Getenv("HEXACORE_SERVER_URL"); envVal != "" {
 		return strings.TrimRight(envVal, "/")
 	}
 	if defaultServerUrl != "" {
@@ -154,7 +154,7 @@ Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "FamilyGuard Protection Setup"
+$form.Text = "HexaCore Protection Setup"
 $form.Size = New-Object System.Drawing.Size(460, 390)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedDialog"
@@ -164,7 +164,7 @@ $form.BackColor = [System.Drawing.Color]::FromArgb(250, 251, 253)
 
 # Header Title
 $title = New-Object System.Windows.Forms.Label
-$title.Text = "FamilyGuard PC Protection"
+$title.Text = "HexaCore PC Protection"
 $title.Font = New-Object System.Drawing.Font("Segoe UI", 14, [System.Drawing.FontStyle]::Bold)
 $title.ForeColor = [System.Drawing.Color]::FromArgb(15, 23, 42)
 $title.Location = New-Object System.Drawing.Point(28, 20)
@@ -399,11 +399,11 @@ func enrollDevice(server, code, nickname string) (token, devId string, err error
 }
 
 func installScheduledTask(exePath string) error {
-	destExe := filepath.Join(getInstallDir(), "FamilyGuardAgent.exe")
+	destExe := filepath.Join(getInstallDir(), "HexaCoreAgent.exe")
 	if !strings.EqualFold(exePath, destExe) {
 		// Stop any existing process before overwriting
 		_ = exec.Command("schtasks", "/end", "/tn", taskName).Run()
-		_ = exec.Command("taskkill", "/f", "/im", "FamilyGuardAgent.exe").Run()
+		_ = exec.Command("taskkill", "/f", "/im", "HexaCoreAgent.exe").Run()
 		time.Sleep(300 * time.Millisecond)
 
 		input, err := os.ReadFile(exePath)
@@ -652,7 +652,7 @@ func runDaemon(cfg *Config) {
 
 func main() {
 	daemonFlag := flag.Bool("daemon", false, "Run in background daemon mode")
-	serverFlag := flag.String("server", "", "Server URL (defaults to pre-baked Supabase FamilyGuard live backend)")
+	serverFlag := flag.String("server", "", "Server URL (defaults to pre-baked Supabase HexaCore live backend)")
 	codeFlag := flag.String("code", "", "Enrollment code")
 	tokenFlag := flag.String("token", "", "Device token")
 	nameFlag := flag.String("name", "", "Device nickname")
@@ -666,8 +666,8 @@ func main() {
 			elevateSelf()
 		}
 		_ = exec.Command("schtasks", "/end", "/tn", taskName).Run()
-		_ = exec.Command("taskkill", "/f", "/im", "FamilyGuardAgent.exe").Run()
-		showMessage("FamilyGuard", "FamilyGuard background protection has been stopped.", false)
+		_ = exec.Command("taskkill", "/f", "/im", "HexaCoreAgent.exe").Run()
+		showMessage("HexaCore", "HexaCore background protection has been stopped.", false)
 		return
 	}
 
@@ -678,10 +678,10 @@ func main() {
 		}
 		_ = exec.Command("schtasks", "/end", "/tn", taskName).Run()
 		_ = exec.Command("schtasks", "/delete", "/tn", taskName, "/f").Run()
-		_ = exec.Command("taskkill", "/f", "/im", "FamilyGuardAgent.exe").Run()
-		_ = exec.Command("taskkill", "/f", "/im", "FamilyGuardSetup.exe").Run()
+		_ = exec.Command("taskkill", "/f", "/im", "HexaCoreAgent.exe").Run()
+		_ = exec.Command("taskkill", "/f", "/im", "HexaCoreSetup.exe").Run()
 		_ = os.RemoveAll(getInstallDir())
-		showMessage("FamilyGuard", "FamilyGuard has been successfully uninstalled from this PC.", false)
+		showMessage("HexaCore", "HexaCore has been successfully uninstalled from this PC.", false)
 		return
 	}
 
@@ -707,8 +707,8 @@ func main() {
 		if intervalMin <= 0 {
 			intervalMin = 5
 		}
-		msg := fmt.Sprintf("FamilyGuard is actively protecting this PC.\n\n• Device Nickname: %s\n• Device ID: %s\n• Background Sync: Every %d minutes\n• Status: Active & Protected\n\nNo further setup is required.", existingCfg.Nickname, existingCfg.DeviceId, intervalMin)
-		showMessage("FamilyGuard Protection Active", msg, false)
+		msg := fmt.Sprintf("HexaCore is actively protecting this PC.\n\n• Device Nickname: %s\n• Device ID: %s\n• Background Sync: Every %d minutes\n• Status: Active & Protected\n\nNo further setup is required.", existingCfg.Nickname, existingCfg.DeviceId, intervalMin)
+		showMessage("HexaCore Protection Active", msg, false)
 		return
 	}
 
@@ -744,10 +744,10 @@ func main() {
 				errMsg := err.Error()
 				if strings.Contains(strings.ToLower(errMsg), "expired") || strings.Contains(strings.ToLower(errMsg), "invalid") || strings.Contains(errMsg, "400") {
 					lastErr = "Code expired or invalid."
-					showMessage("Enrollment Failed", "Code expired or invalid.\n\nPlease generate a fresh 8-character code on your FamilyGuard parent dashboard and try again.", true)
+					showMessage("Enrollment Failed", "Code expired or invalid.\n\nPlease generate a fresh 8-character code on your HexaCore parent dashboard and try again.", true)
 				} else {
 					lastErr = "Connection failed. Please check network."
-					showMessage("Connection Error", fmt.Sprintf("Could not connect to FamilyGuard backend:\n%v\n\nPlease check your internet connection.", err), true)
+					showMessage("Connection Error", fmt.Sprintf("Could not connect to HexaCore backend:\n%v\n\nPlease check your internet connection.", err), true)
 				}
 				continue
 			}
@@ -790,5 +790,5 @@ func main() {
 	exePath, _ := os.Executable()
 	_ = installScheduledTask(exePath)
 
-	showMessage("Successfully Enrolled!", fmt.Sprintf("Successfully enrolled!\n\nFamilyGuard is now actively protecting this PC.\n\n• Nickname: %s\n• Device ID: %s\n• Telemetry Interval: Every 5 minutes\n\nBackground protection will start automatically on boot.", nickname, deviceId), false)
+	showMessage("Successfully Enrolled!", fmt.Sprintf("Successfully enrolled!\n\nHexaCore is now actively protecting this PC.\n\n• Nickname: %s\n• Device ID: %s\n• Telemetry Interval: Every 5 minutes\n\nBackground protection will start automatically on boot.", nickname, deviceId), false)
 }

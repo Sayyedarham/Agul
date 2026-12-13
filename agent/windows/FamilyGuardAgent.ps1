@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    FamilyGuard Background Endpoint Agent for Windows.
+    HexaCore Background Endpoint Agent for Windows.
 .DESCRIPTION
     Runs as a continuous background daemon on managed Windows PCs.
     Gathers local non-invasive hardware, OS, and health telemetry,
-    submits check-ins to the FamilyGuard Server, and enforces transparent
+    submits check-ins to the HexaCore Server, and enforces transparent
     parental policies (e.g. bedtime lock screen and process restrictions).
 #>
 
@@ -42,7 +42,7 @@ if (-not $DeviceToken) {
 $ServerUrl = $ServerUrl.TrimEnd('/')
 $CheckinUrl = "$ServerUrl/api/family/agent/checkin"
 
-Write-Host "FamilyGuard Agent started." -ForegroundColor Green
+Write-Host "HexaCore Agent started." -ForegroundColor Green
 Write-Host "Server: $CheckinUrl"
 Write-Host "Check-in Interval: $IntervalSeconds seconds"
 

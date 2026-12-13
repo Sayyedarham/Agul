@@ -6,7 +6,7 @@ import { familyEngine } from '../../server/familyStore.ts';
 import { validatePolicy, transitionPolicy } from '../../server/policyEngine.ts';
 import { agentAdapter } from '../../server/agentAdapter.ts';
 
-describe('FamilyGuard REST API Endpoints', () => {
+describe('HexaCore REST API Endpoints', () => {
   let app: express.Express;
   let server: Server;
   let baseUrl: string;

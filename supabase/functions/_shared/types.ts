@@ -1,4 +1,4 @@
-// Shared types for the FamilyGuard Edge Functions. Mirrors the canonical
+// Shared types for the HexaCore Edge Functions. Mirrors the canonical
 // shapes in src/types/family.ts (kept standalone: Deno bundles only files
 // inside supabase/functions/).
 
